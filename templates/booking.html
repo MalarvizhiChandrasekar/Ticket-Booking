@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Your Ticket</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/book.css">
+</head>
+<body>
+  <form id="bookingForm">
+    <div class="container">
+      <!-- LEFT -->
+      <div class="left">
+        <div class="poster">
+          <img id="moviePoster" src="" alt="Movie Poster">
+        </div>
+        <div class="movie-title" id="movieTitle">Movie Name</div>
+
+        <input type="hidden" name="movie" id="movieInput">
+        <input type="hidden" name="seats" id="seatInput">
+        <input type="hidden" name="amount" id="amountInput">
+
+        <label>Select Date:</label>
+        <input type="date" name="date" required id="dateInput">
+
+        <label>Select Time:</label>
+        <select name="time" required id="timeInput">
+          <option value="10:00 AM">10:00 AM</option>
+          <option value="1:00 PM">1:00 PM</option>
+          <option value="4:00 PM">4:00 PM</option>
+          <option value="7:00 PM">7:00 PM</option>
+          <option value="10:00 PM">10:00 PM</option>
+        </select>
+
+        <label>Select Seats:</label>
+        <div class="seats-container" id="seatsContainer"></div>
+        <div class="selected-seats" id="selectedSeats">Selected: None</div>
+        <div class="total-amount" id="totalAmount">Total: ₹0</div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="right">
+        <div class="payment-box">
+          <h3>Payment Information</h3>
+
+          <label>Payment Method:</label>
+          <select name="paymentMethod" required>
+            <option value="credit">Credit Card</option>
+            <option value="debit">Debit Card</option>
+            <option value="upi">UPI</option>
+          </select>
+
+          <label>Card/UPI ID:</label>
+          <input type="text" name="cardNumber" required placeholder="Enter your card or UPI ID">
+
+          <label>Mobile Number:</label>
+          <input type="text" name="mobile" required pattern="[0-9]{10}" placeholder="Enter your mobile number">
+
+          <button type="submit" id="submitBtn" disabled>Proceed to Pay & Download Ticket</button>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <script>
+    const movieName = new URLSearchParams(window.location.search).get("movie");
+    const movieImages = {
+      "Vaaranam Aayiram": "/static/images/images1.jpg",
+      "Dragon": "/static/images/images2.jpg",
+      "Good Bad Ugly": "/static/images/images3.jpg",
+      "Conjuring Kannappan": "/static/images/images4.jpg",
+      "Amaran": "/static/images/images5.jpg",
+      "Joe": "/static/images/love1.jpg",
+      "Kumki": "/static/images/love2.jpg",
+      "Sita Raman": "/static/images/love4.jpg",
+      "Remo": "/static/images/love5.jpg",
+      "Thiruchitrambalam": "/static/images/love6.jpg",
+      "Vidamuyarchi": "/static/images/action2.jpg",
+      "Vikaram": "/static/images/action3.jpg",
+      "War": "/static/images/action4.jpg",
+      "Action": "/static/images/action5.jpg",
+      "Pisasu": "/static/images/horror1.jpg",
+      "Demonte Colony": "/static/images/horror2.jpg",
+      "Iruttu": "/static/images/horror3.jpg",
+      "Maya": "/static/images/horror4.jpg",
+      "Bayama Irukku": "/static/images/horror5.jpg",
+      "The Lion King": "/static/images/fantasy1.jpg",
+      "The Secret of the Wings": "/static/images/fantasy2.jpg",
+      "Frozen": "/static/images/fantasy3.jpg",
+      "The Golden Wings": "/static/images/fantasy4.jpg",
+      "Harry Potter": "/static/images/fantasy5.jpg"
+    };
+
+    const occupiedSeats = ["A3", "B5", "C7", "D2", "E10"];
+    let selectedSeats = [];
+    const seatPrice = 150;
+
+    const updateSummary = () => {
+      const selectedText = selectedSeats.length > 0 ? selectedSeats.join(", ") : "None";
+      document.getElementById("selectedSeats").textContent = `Selected: ${selectedText}`;
+      document.getElementById("totalAmount").textContent = `Total: ₹${selectedSeats.length * seatPrice}`;
+      document.getElementById("submitBtn").disabled = selectedSeats.length === 0;
+
+      document.getElementById("seatInput").value = selectedSeats.join(",");
+      document.getElementById("amountInput").value = selectedSeats.length * seatPrice;
+    };
+
+    const generateSeats = () => {
+      const container = document.getElementById("seatsContainer");
+      for (let row = 1; row <= 5; row++) {
+        for (let col = 1; col <= 10; col++) {
+          const seatId = `${String.fromCharCode(64 + row)}${col}`;
+          const seat = document.createElement("div");
+          seat.classList.add("seat");
+          seat.dataset.seatId = seatId;
+          seat.textContent = seatId;
+
+          if (occupiedSeats.includes(seatId)) {
+            seat.classList.add("occupied");
+          } else {
+            seat.addEventListener("click", () => {
+              if (seat.classList.contains("selected")) {
+                seat.classList.remove("selected");
+                selectedSeats = selectedSeats.filter(s => s !== seatId);
+              } else if (selectedSeats.length < 5) {
+                seat.classList.add("selected");
+                selectedSeats.push(seatId);
+              }
+              updateSummary();
+            });
+          }
+
+          container.appendChild(seat);
+        }
+      }
+    };
+
+    if (movieName) {
+      document.getElementById("movieTitle").textContent = `Booking for: ${movieName}`;
+      document.getElementById("movieInput").value = movieName;
+      document.getElementById("moviePoster").src = movieImages[movieName] || "/static/images/default.jpg";
+    }
+
+    generateSeats();
+
+    document.getElementById("bookingForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const formData = new FormData(this);
+      const bookingData = {};
+      formData.forEach((value, key) => bookingData[key] = value);
+
+      fetch("/confirm", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(bookingData)
+      })
+      .then(res => {
+        if (!res.ok) throw new Error("Booking failed");
+        return res.json();
+      })
+      .then(() => {
+        return fetch("/download_ticket", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            movie: bookingData.movie,
+            date: bookingData.date,
+            time: bookingData.time,
+            seats: selectedSeats,
+            seat_price: seatPrice
+          })
+        });
+      })
+      .then(res => {
+        if (!res.ok) throw new Error("Ticket generation failed");
+        return res.blob();
+      })
+      .then(blob => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `ticket_${Date.now()}.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      })
+      .catch(err => alert("Error: " + err.message));
+    });
+    // Generate ticket content
+    function generateTicketContent() {
+            let content = `=================================\n`;
+            content += `         MOVIE TICKET         \n`;
+            content += `=================================\n\n`;
+            content += `Movie: Avengers: Endgame\n`;
+            content += `Date: June 15, 2023\n`;
+            content += `Time: 7:30 PM\n`;
+            content += `Theater: Cineplex Downtown\n`;
+            content += `Screen: Screen 5\n\n`;
+            content += `Seats: ${selectedSeats.join(', ')}\n`;
+            content += `Quantity: ${selectedSeats.length}\n`;
+            content += `Price per seat: $${seatPrice.toFixed(2)}\n`;
+            content += `Total: $${(selectedSeats.length * seatPrice).toFixed(2)}\n\n`;
+            content += `=================================\n`;
+            content += `   Thank you for your purchase!  \n`;
+            content += `     Enjoy the show!            \n`;
+            content += `=================================\n`;
+            
+            return content;
+        }
+        
+        // Initialize the page
+        generateSeats();
+  </script>
+</body>
+</html>

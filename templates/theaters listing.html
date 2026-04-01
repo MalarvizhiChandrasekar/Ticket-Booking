@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theater Directory | CineVerse Pro</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css">
+    <style>
+        :root {
+            --primary: #FFD700;
+            --secondary: #6A5ACD;
+            --dark-bg: #0F0F1A;
+            --card-bg: #1A1A2E;
+            --text: #E6F1FF;
+            --highlight: #00E5FF;
+            --success: #2ECC71;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(106, 90, 205, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 215, 0, 0.1) 0%, transparent 20%);
+        }
+        .header {
+            background: linear-gradient(135deg, #1A1A2E 0%, #16213E 100%);
+            padding: 3rem 0;
+            text-align: center;
+            border-bottom: 3px solid var(--primary);
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.5);
+        }
+        h1 {
+            color: var(--primary);
+            margin: 0;
+            font-size: 3rem;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 10px rgba(255, 215, 0, 0.3);
+        }
+        .subtitle {
+            color: var(--text);
+            opacity: 0.8;
+            font-weight: 300;
+            font-size: 1.2rem;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 2rem 0;
+            align-items: center;
+        }
+        .search-bar {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+        .search-bar input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            border: none;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text);
+            font-size: 1rem;
+            outline: none;
+        }
+        .search-bar i {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+        }
+        .filter-btn {
+            background: rgba(255, 215, 0, 0.1);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .filter-btn:hover {
+            background: var(--primary);
+            color: #000;
+        }
+        .filter-btn.active {
+            background: var(--primary);
+            color: #000;
+        }
+        .theater-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        .theater-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            animation: fadeIn 0.6s ease-out;
+        }
+        .theater-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+        }
+        .theater-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .theater-image:after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(to top, rgba(26, 26, 46, 0.9), transparent);
+        }
+        .theater-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+        .badge-premium {
+            background: var(--primary);
+            color: #000;
+        }
+        .badge-vip {
+            background: var(--secondary);
+            color: white;
+        }
+        .badge-standard {
+            background: var(--highlight);
+            color: #000;
+        }
+        .theater-info {
+            padding: 1.5rem;
+        }
+        .theater-name {
+            color: var(--primary);
+            margin: 0 0 0.5rem 0;
+            font-size: 1.5rem;
+        }
+        .theater-location {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--highlight);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        .theater-distance {
+            margin-left: auto;
+            color: var(--text);
+            opacity: 0.7;
+        }
+        .theater-amenities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 1rem 0;
+        }
+        .amenity {
+            background: rgba(0, 229, 255, 0.1);
+            color: var(--highlight);
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .theater-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+        .theater-rating {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        .theater-price {
+            color: var(--success);
+        }
+        .showtimes {
+            margin-top: 1.5rem;
+        }
+        .showtime-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        .showtime-date {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        .showtime-toggle {
+            color: var(--highlight);
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        .showtime-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+            gap: 8px;
+        }
+        .showtime-slot {
+            background: rgba(255, 215, 0, 0.1);
+            color: var(--primary);
+            padding: 0.5rem;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+        .showtime-slot:hover {
+            background: var(--primary);
+            color: #000;
+        }
+        .showtime-slot.sold-out {
+            background: rgba(255, 77, 77, 0.1);
+            color: #FF4D4D;
+            text-decoration: line-through;
+            cursor: not-allowed;
+        }
+        .map-container {
+            height: 500px;
+            margin: 5rem 0 3rem;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 215, 0, 0.1);
+        }
+        #theaterMap {
+            height: 100%;
+            width: 100%;
+        }
+        .footer {
+            text-align: center;
+            padding: 3rem 0;
+            background: linear-gradient(180deg, transparent, #0F0F1A 70%);
+            margin-top: 3rem;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        .footer-links a {
+            color: var(--text);
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .social-icons a {
+            color: var(--text);
+            font-size: 1.5rem;
+            transition: all 0.2s ease;
+        }
+        .social-icons a:hover {
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary);
+            color: #000;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.8rem;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 99;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+        }
+        .back-to-top.visible {
+            opacity: 1;
+        }
+        .back-to-top:hover {
+            transform: scale(1.1);
+        }
+        @media (max-width: 768px) {
+            .theater-grid {
+                grid-template-columns: 1fr;
+            }
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1><i class="fas fa-film"></i> Theater Directory</h1>
+            <p class="subtitle">Discover 8 premium cinemas in your area</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="controls">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search theaters...">
+            </div>
+            <button class="filter-btn active"><i class="fas fa-filter"></i> All</button>
+            <button class="filter-btn"><i class="fas fa-crown"></i> Premium</button>
+            <button class="filter-btn"><i class="fas fa-star"></i> VIP</button>
+            <button class="filter-btn"><i class="fas fa-map-marker-alt"></i> Near Me</button>
+        </div>
+
+        <div class="theater-grid">
+            <!-- Theater 1 -->
+            <div class="theater-card">
+                <div class="theater-image" style="background-image: url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');">
+                    <div class="theater-badge badge-premium">PREMIUM</div>
+                </div>
+                <div class="theater-info">
+                    <h3 class="theater-name">CineVerse Grand</h3>
+                    <div class="theater-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>123 Cinema Street, Downtown</span>
+                        <span class="theater-distance">1.2 mi</span>
+                    </div>
+                    <div class="theater-amenities">
+                        <span class="amenity"><i class="fas fa-volume-up"></i> Dolby Atmos</span>
+                        <span class="amenity"><i class="fas fa-expand"></i> IMAX</span>
+                        <span class="amenity"><i class="fas fa-couch"></i> Recliners</span>
+                    </div>
+                    <div class="theater-meta">
+                        <span class="theater-rating"><i class="fas fa-star"></i> 4.8 (1.2k)</span>
+                        <span class="theater-price">From $12.99</span>
+                    </div>
+                    <div class="showtimes">
+                        <div class="showtime-header">
+                            <span class="showtime-date">Today, Jun 15</span>
+                            <span class="showtime-toggle">More dates <i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div class="showtime-slots">
+                            <div class="showtime-slot">10:00</div>
+                            <div class="showtime-slot">13:30</div>
+                            <div class="showtime-slot">16:45</div>
+                            <div class="showtime-slot">20:00</div>
+                            <div class="showtime-slot">23:15</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Theater 2 -->
+            <div class="theater-card">
+                <div class="theater-image" style="background-image: url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');">
+                    <div class="theater-badge badge-vip">VIP LOUNGE</div>
+                </div>
+                <div class="theater-info">
+                    <h3 class="theater-name">Starlight Cinema</h3>
+                    <div class="theater-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>456 Movie Lane, Westside</span>
+                        <span class="theater-distance">2.5 mi</span>
+                    </div>
+                    <div class="theater-amenities">
+                        <span class="amenity"><i class="fas fa-utensils"></i> Dining</span>
+                        <span class="amenity"><i class="fas fa-wine-glass-alt"></i> Bar</span>
+                        <span class="amenity"><i class="fas fa-spa"></i> Lounge</span>
+                    </div>
+                    <div class="theater-meta">
+                        <span class="theater-rating"><i class="fas fa-star"></i> 4.9 (890)</span>
+                        <span class="theater-price">From $19.99</span>
+                    </div>
+                    <div class="showtimes">
+                        <div class="showtime-header">
+                            <span class="showtime-date">Today, Jun 15</span>
+                            <span class="showtime-toggle">More dates <i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div class="showtime-slots">
+                            <div class="showtime-slot">11:00</div>
+                            <div class="showtime-slot">14:30</div>
+                            <div class="showtime-slot">17:45</div>
+                            <div class="showtime-slot">21:00</div>
+                            <div class="showtime-slot sold-out">23:30</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Theater 3 -->
+            <div class="theater-card">
+                <div class="theater-image" style="background-image: url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1325&q=80');">
+                    <div class="theater-badge badge-standard">STANDARD</div>
+                </div>
+                <div class="theater-info">
+                    <h3 class="theater-name">Metroplex 12</h3>
+                    <div class="theater-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>789 Screen Ave, Midtown</span>
+                        <span class="theater-distance">3.1 mi</span>
+                    </div>
+                    <div class="theater-amenities">
+                        <span class="amenity"><i class="fas fa-child"></i> Family</span>
+                        <span class="amenity"><i class="fas fa-gamepad"></i> Arcade</span>
+                        <span class="amenity"><i class="fas fa-ice-cream"></i> Snacks</span>
+                    </div>
+                    <div class="theater-meta">
+                        <span class="theater-rating"><i class="fas fa-star"></i> 4.2 (2.4k)</span>
+                        <span class="theater-price">From $8.99</span>
+                    </div>
+                    <div class="showtimes">
+                        <div class="showtime-header">
+                            <span class="showtime-date">Today, Jun 15</span>
+                            <span class="showtime-toggle">More dates <i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div class="showtime-slots">
+                            <div class="showtime-slot">09:30</div>
+                            <div class="showtime-slot">12:45</div>
+                            <div class="showtime-slot">16:00</div>
+                            <div class="showtime-slot">19:15</div>
+                            <div class="showtime-slot">22:30</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Theater 4 -->
+            <div class="theater-card">
+                <div class="theater-image" style="background-image: url('https://images.unsplash.com/photo-1595769816263-9b910be24d5f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1479&q=80');">
+                    <div class="theater-badge badge-premium">PREMIUM</div>
+                </div>
+                <div class="theater-info">
+                    <h3 class="theater-name">Royal Cinemas</h3>
+                    <div class="theater-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>321 Film Blvd, Uptown</span>
+                        <span class="theater-distance">4.3 mi</span>
+                    </div>
+                    <div class="theater-amenities">
+                        <span class="amenity"><i class="fas fa-film"></i> 70mm</span>
+                        <span class="amenity"><i class="fas fa-headphones"></i> DTS:X</span>
+                        <span class="amenity"><i class="fas fa-moon"></i> Late Night</span>
+                    </div>
+                    <div class="theater-meta">
+                        <span class="theater-rating"><i class="fas fa-star"></i> 4.7 (1.5k)</span>
+                        <span class="theater-price">From $14.99</span>
+                    </div>
+                    <div class="showtimes">
+                        <div class="showtime-header">
+                            <span class="showtime-date">Today, Jun 15</span>
+                            <span class="showtime-toggle">More dates <i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div class="showtime-slots">
+                            <div class="showtime-slot">10:15</div>
+                            <div class="showtime-slot">13:45</div>
+                            <div class="showtime-slot">17:00</div>
+                            <div class="showtime-slot">20:30</div>
+                            <div class="showtime-slot">23:45</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Theater 5 -->
+            <div class="theater-card">
+                <div class="theater-image" style="background-image: url('https://images.unsplash.com/photo-1542204165-65bf26472b9b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80');">
+                    <div class="theater-badge badge-vip">VIP</div>
+                </div>
+                <div class="theater-info">
+                    <h3 class="theater-name">The Majestic</h3>
+                    <div class="theater-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>555 Theater Rd, Arts District</span>
+                        <span class="theater-distance">5.0 mi</span>
+                    </div>
+                    <div class="theater-amenities">
+                        <span class="amenity"><i class="fas fa-theater-masks"></i> Classics</span>
+                        <span class="amenity"><i class="fas fa-coffee"></i> Café</span>
+                        <span class="amenity"><i class="fas fa-parking"></i> Valet</span>
+                    </div>
+                    <div class="theater-meta">
+                        <span class="theater-rating"><i class="fas fa-star"></i> 4.9 (1.1k)</span>
+                        <span class="theater-price">From $24.99</span>
+                    </div>
+                    <div class="showtimes">
+                        <div class="showtime-header">
+                            <span class="showtime-date">Today, Jun 15</span>
+                            <span class="showtime-toggle">More dates <i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div class="showtime-slots">
+                            <div class="showtime-slot">12:00</div>
+                            <div class="showtime-slot">15:30</div>
+                            <div class="showtime-slot">18:45</div>
+                            <div class="showtime-slot">22:00</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Theater 6 -->
+            <div class="theater-card">
+                <div class="theater-image" style="background-image: url('https://images.unsplash.com/photo-1570824104453-508955ab713e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1011&q=80');">
+                    <div class="theater-badge badge-standard">STANDARD</div>
+                </div>
+                <div class="theater-info">
+                    <h3 class="theater-name">CinePlex 8</h3>
+                    <div class="theater-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>888 Reel St, Southside</span>
+                        <span class="theater-distance">6.2 mi</span>
+                    </div>
+                    <div class="theater-amenities">
+                        <span class="amenity"><i class="fas fa-ticket-alt"></i> Matinees</span>
+                        <span class="amenity"><i class="fas fa-birthday-cake"></i> Parties</span>
+                        <span class="amenity"><i class="fas fa-wheelchair"></i> Accessible</span>
+                    </div>
+                    <div class="theater-meta">
+                        <span class="theater-rating"><i class="fas fa-star"></i> 4.0 (3.1k)</span>
+                        <span class="theater-price">From $6.99</span>
+                    </div>
+                    <div class="showtimes">
+                        <div class="showtime-header">
+                            <span class="showtime-date">Today, Jun 15</span>
+                            <span class="showtime-toggle">More dates <i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div class="showtime-slots">
+                            <div class="showtime-slot">09:00</div>
+                            <div class="showtime-slot">12:15</div>
+                            <div class="showtime-slot">15:30</div>
+                            <div class="showtime-slot">18:45</div>
+                            <div class="showtime-slot">22:00</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Theater 7 -->
+            <div class="theater-card">
+                <div class="theater-image" style="background-image: url('https://images.unsplash.com/photo-1512149673953-1e251807ec7c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');">
+                    <div class="theater-badge badge-premium">PREMIUM</div>
+                </div>
+                <div class="theater-info">
+                    <h3 class="theater-name">IMAX Sphere</h3>
+                    <div class="theater-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>777 Tech Park Dr, Innovation District</span>
+                        <span class="theater-distance">7.5 mi</span>
+                    </div>
+                    <div class="theater-amenities">
+                        <span class="amenity"><i class="fas fa-vr-cardboard"></i> Dome</span>
+                        <span class="amenity"><i class="fas fa-robot"></i> Laser</span>
+                        <span class="amenity"><i class="fas fa-space-shuttle"></i> 3D</span>
+                    </div>
+                    <div class="theater-meta">
+                        <span class="theater-rating"><i class="fas fa-star"></i> 4.8 (980)</span>
+                        <span class="theater-price">From $16.99</span>
+                    </div>
+                    <div class="showtimes">
+                        <div class="showtime-header">
+                            <span class="showtime-date">Today, Jun 15</span>
+                            <span class="showtime-toggle">More dates <i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div class="showtime-slots">
+                            <div class="showtime-slot">10:30</div>
+                            <div class="showtime-slot">14:00</div>
+                            <div class="showtime-slot">17:30</div>
+                            <div class="showtime-slot">21:00</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Theater 8 -->
+            <div class="theater-card">
+                <div class="theater-image" style="background-image: url('https://images.unsplash.com/photo-1545631099-329a3a0b0f08?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');">
+                    <div class="theater-badge badge-vip">VIP</div>
+                </div>
+                <div class="theater-info">
+                    <h3 class="theater-name">The Paramount</h3>
+                    <div class="theater-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>999 Hollywood Ave, Studio District</span>
+                        <span class="theater-distance">8.0 mi</span>
+                    </div>
+                    <div class="theater-amenities">
+                        <span class="amenity"><i class="fas fa-red-carpet"></i> Premieres</span>
+                        <span class="amenity"><i class="fas fa-chess-queen"></i> Balcony</span>
+                        <span class="amenity"><i class="fas fa-history"></i> Retro</span>
+                    </div>
+                    <div class="theater-meta">
+                        <span class="theater-rating"><i class="fas fa-star"></i> 4.9 (750)</span>
+                        <span class="theater-price">From $29.99</span>
+                    </div>
+                    <div class="showtimes">
+                        <div class="showtime-header">
+                            <span class="showtime-date">Today, Jun 15</span>
+                            <span class="showtime-toggle">More dates <i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div class="showtime-slots">
+                            <div class="showtime-slot">11:30</div>
+                            <div class="showtime-slot">15:00</div>
+                            <div class="showtime-slot">18:30</div>
+                            <div class="showtime-slot">22:00</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 style="text-align: center; margin-top: 4rem;"><i class="fas fa-map-marked-alt"></i> All Theater Locations</h2>
+        <div class="map-container">
+            <div id="theaterMap"></div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-links">
+            <a href="#">About Us</a>
+            <a href="#">Contact</a>
+            <a href="#">Careers</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+        </div>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+        <p>&copy; 2025 MovieBuzz. All rights reserved.</p>
+    </div>
+
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script>
+        // Back to top button
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            backToTop.classList.toggle('visible', window.scrollY > 300);
+        });
+        backToTop.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Initialize map
+        const map = L.map('theaterMap').setView([51.505, -0.09], 11);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+
+        // Custom theater icons
+        const premiumIcon = L.icon({
+            iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-gold.png',
+            iconSize: [25, 41],
+            iconAnchor: [12, 41],
+            popupAnchor: [1, -34]
+        });
+
+        const vipIcon = L.icon({
+            iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-violet.png',
+            iconSize: [25, 41],
+            iconAnchor: [12, 41],
+            popupAnchor: [1, -34]
+        });
+
+        const standardIcon = L.icon({
+            iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png',
+            iconSize: [25, 41],
+            iconAnchor: [12, 41],
+            popupAnchor: [1, -34]
+        });
+
+        // Theater data
+        const theaters = [
+            {
+                name: "CineVerse Grand",
+                location: [51.505, -0.09],
+                address: "123 Cinema Street, Downtown",
+                type: "premium",
+                rating: "4.8"
+            },
+            {
+                name: "Starlight Cinema",
+                location: [51.51, -0.1],
+                address: "456 Movie Lane, Westside",
+                type: "vip",
+                rating: "4.9"
+            },
+            {
+                name: "Metroplex 12",
+                location: [51.515, -0.08],
+                address: "789 Screen Ave, Midtown",
+                type: "standard",
+                rating: "4.2"
+            },
+            {
+                name: "Royal Cinemas",
+                location: [51.52, -0.07],
+                address: "321 Film Blvd, Uptown",
+                type: "premium",
+                rating: "4.7"
+            },
+            {
+                name: "The Majestic",
+                location: [51.525, -0.06],
+                address: "555 Theater Rd, Arts District",
+                type: "vip",
+                rating: "4.2"
+            }]

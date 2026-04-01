@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refund Policy | Your Company Name</title>
+    <meta name="description" content="Refund policy outlining eligibility, timeframes, and process for returns and reimbursements.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background-color: #f9fafb;
+            color: #111827;
+            padding: 2rem 1rem;
+        }
+
+        .policy-card {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            border: 1px solid #eef2f6;
+        }
+
+        .hero {
+            background: #0a2540;
+            background-image: radial-gradient(circle at 10% 20%, rgba(59,130,246,0.1) 0%, #0a2540 90%);
+            padding: 2.2rem 2rem;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 2.3rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            opacity: 0.85;
+            max-width: 85%;
+        }
+
+        .badge-date {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            border-radius: 40px;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.75rem;
+            margin-top: 0.8rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .content-body {
+            padding: 2rem 2rem 2.5rem;
+        }
+
+        .content-body h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin: 1.8rem 0 0.8rem 0;
+            color: #0f172a;
+            border-left: 5px solid #3b82f6;
+            padding-left: 1rem;
+        }
+
+        .content-body h2:first-of-type {
+            margin-top: 0;
+        }
+
+        .content-body h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 1.2rem 0 0.5rem;
+            color: #1e293b;
+        }
+
+        .content-body p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+            color: #334155;
+        }
+
+        .content-body ul, .content-body ol {
+            margin: 0.75rem 0 1rem 1.75rem;
+            color: #2c3e50;
+        }
+
+        .highlight-box {
+            background: #f0f9ff;
+            border-left: 4px solid #3b82f6;
+            padding: 1.2rem 1.5rem;
+            border-radius: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .process-steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .step {
+            flex: 1;
+            background: #f8fafc;
+            border-radius: 1.2rem;
+            padding: 1.2rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .step .step-number {
+            background-color: #3b82f6;
+            color: white;
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 60px;
+            font-weight: bold;
+            margin-bottom: 0.8rem;
+        }
+
+        .step h4 {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .refund-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fef9e6;
+            margin: 1rem 0 1.5rem;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .refund-table th, .refund-table td {
+            padding: 0.9rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ffe6b3;
+        }
+
+        .refund-table th {
+            background-color: #ffedd5;
+            font-weight: 600;
+        }
+
+        .btn-request {
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.8rem;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 0.5rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .btn-request:hover {
+            background-color: #2563eb;
+            transform: scale(0.98);
+        }
+
+        .contact-info {
+            background: #f1f5f9;
+            border-radius: 1rem;
+            padding: 1.2rem 1.5rem;
+            margin-top: 2rem;
+        }
+
+        hr {
+            margin: 1.5rem 0;
+            border: none;
+            height: 1px;
+            background: #e2e8f0;
+        }
+
+        @media (max-width: 680px) {
+            .content-body {
+                padding: 1.5rem;
+            }
+            .process-steps {
+                flex-direction: column;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="policy-card">
+    <div class="hero">
+        <h1>💰 Refund Policy</h1>
+        <p>Your satisfaction matters. Below you'll find clear guidelines for requesting refunds, returns, and cancellations.</p>
+        <div class="badge-date">Effective from: March 31, 2026</div>
+    </div>
+    <div class="content-body">
+        <h2>30-Day Money-Back Guarantee</h2>
+        <p>We stand behind the quality of our products and services. Unless otherwise specified at the time of purchase, most digital products, subscriptions, and physical goods are eligible for a full refund within <strong>30 days</strong> from the original purchase date. After 30 days, refunds may be granted on a case-by-case basis depending on circumstances.</p>
+
+        <div class="highlight-box">
+            <strong>✅ Quick summary:</strong> Refunds are processed to the original payment method within 5–10 business days after approval. For subscription services, you may cancel anytime and receive a pro-rated refund for unused full months.
+        </div>
+
+        <h2>Eligibility Criteria</h2>
+        <p>To be eligible for a refund, the following conditions generally apply:</p>
+        <ul>
+            <li>Request must be submitted within the applicable refund window (typically 30 days).</li>
+            <li>For physical goods: items must be unused, in original packaging, and in resellable condition (customer pays return shipping unless item is defective).</li>
+            <li>For digital products: refunds are offered if you experience technical issues that cannot be resolved, or if the product does not match the description.</li>
+            <li>Services (consulting, custom development): refund eligibility depends on the service agreement – unfulfilled deliverables may qualify for partial refund.</li>
+            <li>Subscriptions: cancellation within 14 days of initial purchase triggers a full refund; after that, future billing cycles can be stopped.</li>
+        </ul>
+
+        <h3>Non-refundable items</h3>
+        <ul>
+            <li>Gift cards or store credits (unless required by law).</li>
+            <li>Downloaded software after activation if no defect is present.</li>
+            <li>Services already rendered in full (e.g., completed consulting sessions).</li>
+            <li>Clearance or final sale items marked "non-refundable".</li>
+        </ul>
+
+        <h2>Refund Timeframes & Amounts</h2>
+        <div class="refund-table">
+            <table style="width:100%">
+                <thead>
+                    <tr><th>Product/Service Type</th><th>Refund Window</th><th>Deductions</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Digital products (courses, ebooks)</td><td>30 days</td><td>No deductions if not downloaded >50%</td></tr>
+                    <tr><td>Physical merchandise</td><td>30 days from delivery</td><td>Return shipping fee may apply</td></tr>
+                    <tr><td>Monthly subscription (SaaS)</td><td>Cancel anytime; refund for unused portion</td><td>Pro-rated refund after 30 days</td></tr>
+                    <tr><td>Annual subscription</td><td>First 30 days full refund; after that pro-rata</td><td>Usage fee may apply after 90 days</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>How to Request a Refund</h2>
+        <p>Our refund process is simple and designed to be hassle-free. Follow the steps below:</p>
+        <div class="process-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h4>Contact Support</h4>
+                <p>Email us at <a href="mailto:refunds@yourcompany.com">refunds@yourcompany.com</a> with your order number, product name, and reason for refund.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h4>Review & Confirmation</h4>
+                <p>Our team will review within 2 business days. We may ask for additional details (screenshots, photos of physical item).</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h4>Approval & Processing</h4>
+                <p>If approved, refunds are issued to the original payment method. You'll receive a confirmation email.</p>
+            </div>
+        </div>
+        <button class="btn-request" id="requestRefundDemo">📩 Request a Refund (Demo Form)</button>
+        <div id="demoFormMessage" style="margin-top: 1rem; font-size:0.9rem; color:#2563eb;"></div>
+
+        <h2>Cancellations & Late Requests</h2>
+        <p>If you cancel a subscription, the cancellation will take effect at the end of the current billing cycle, unless you request immediate cancellation with a refund for the remaining period. For physical orders that have not shipped, you can cancel free of charge. For late refund requests (beyond 30 days), we may still offer store credit at our discretion.</p>
+
+        <h2>Damaged, Defective or Incorrect Items</h2>
+        <p>If you receive a defective, damaged, or wrong item, please contact us within 7 days of delivery. We will arrange a replacement or a full refund including any return shipping costs. Photos of the defect may be required to expedite the process.</p>
+
+        <div class="contact-info">
+            <strong>📬 Refund Department Contact</strong><br>
+            Email: <a href="mailto:refunds@yourcompany.com">refunds@yourcompany.com</a><br>
+            Phone: +1 (800) 555-0199 (Mon-Fri, 9am–5pm EST)<br>
+            Mailing Address: Refund Center, 123 Commerce Street, Suite 880, New York, NY 10001
+        </div>
+
+        <hr>
+        <p style="font-size: 0.85rem; color: #4b5563;">Please note: This Refund Policy is part of our Terms of Service. We reserve the right to refuse refunds for abuse of policy or if terms are violated. For chargeback disputes, we may present evidence and suspend account access until resolution.</p>
+        <div style="margin-top: 1rem; text-align: center; font-size: 0.75rem; color: #6c757d;">
+            © 2026 Your Company Name — All rights reserved. This policy does not affect your statutory rights.
+        </div>
+    </div>
+</div>
+
+<script>
+    const requestBtn = document.getElementById('requestRefundDemo');
+    const msgDiv = document.getElementById('demoFormMessage');
+
+    requestBtn.addEventListener('click', () => {
+        // Simulate a lightweight interactive demonstration
+        const fakeOrderId = 'ORD-' + Math.floor(Math.random() * 90000 + 10000);
+        msgDiv.innerHTML = `✨ Demo request initiated! In a live scenario, you'd be redirected to a refund form or support portal. Reference ID: ${fakeOrderId}. Our support team typically replies within 24h.`;
+        msgDiv.style.backgroundColor = "#eef2ff";
+        msgDiv.style.padding = "0.75rem";
+        msgDiv.style.borderRadius = "1rem";
+        msgDiv.style.marginTop = "1rem";
+        requestBtn.disabled = true;
+        requestBtn.textContent = "✓ Request Received (Demo)";
+        setTimeout(() => {
+            // re-enable after 5 seconds for demonstration but not necessary
+        }, 3000);
+    });
+</script>
+</body>
+</html>

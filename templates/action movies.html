@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOVIEBUZZ - Action Movies</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        header {
+            background-color: #00adb5;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            text-align: center;
+            margin: 20px 0;
+            color: #d92323;
+        }
+        
+        .movie-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            padding: 0 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .movie-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 250px;
+            transition: transform 0.3s;
+        }
+        
+        .movie-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .movie-poster {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            background-color: #eee;
+        }
+        
+        .movie-info {
+            padding: 15px;
+        }
+        
+        .movie-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #222;
+        }
+        
+        .movie-price {
+            color: #d92323;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        
+        .book-btn {
+    display: block;
+    text-align: center;
+    width: 100%;
+    padding: 10px;
+    background-color: #00adb5;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+    .book-btn:hover {
+            background-color: #00adb5;
+        }
+        
+        hr {
+            margin: 40px auto;
+            width: 80%;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>MOVIEBUZZ</h1>
+        <h2>Action Movies</h2>
+    </header>
+    
+    <div class="movie-container">
+        <!-- First 10 movies -->
+        <div class="movie-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCD6brmZ-uTB5qB2DJtZCagfO9WJEViu7tig&s" alt="Vaaranam Aayiram" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Vaaranam Aayiram</div>
+                <div class="movie-price">Price: ₹250</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://preview.redd.it/if-you-could-only-keep-one-of-these-films-and-the-rest-were-v0-v0e4028ypkdc1.jpg?width=640&crop=smart&auto=webp&s=54a74a84d3f8c45fb1155fdbbf825e2dc3df17e9" alt="RRR" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">RRR</div>
+                <div class="movie-price">Price: ₹280</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://img.etimg.com/thumb/width-1200,height-1200,imgsize-176662,resizemode-75,msid-120206842/magazines/panache/ott-platform-for-ajith-kumars-good-bad-ugly-confirmed-check-languages-and-when-it-is-likely-to-release-after-theatrical-run.jpg" alt="Good Bad Ugly" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Good Bad Ugly</div>
+                <div class="movie-price">Price: ₹220</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://m.media-amazon.com/images/M/MV5BNjM4MWEwMTEtNTcwYi00ZDI4LWEwMzUtNDMzODBhZmI5MWE1XkEyXkFqcGc@._V1_.jpg" alt="Twisters" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Twisters</div>
+                <div class="movie-price">Price: ₹240</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHL7WiHDDzrIPENMK_gyghXqaGALI4M0dQCdAJbtqAX-8xLZU0JMGFxvimMprvNj1NrFE&usqp=CAU" alt="Amaran" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Amaran</div>
+                <div class="movie-price">Price: ₹260</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMcF3QSUdjHWDk3r-weV5-zhh40IKeIfAq2g&s" alt="Hunt" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Hunt</div>
+                <div class="movie-price">Price: ₹300</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWd4P3cuGFbsMtu8doLKdoFi-EU-_PJorQ_A&s" alt="Vikram" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Vikram</div>
+                <div class="movie-price">Price: ₹270</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVuaNYEp6xonRnTaD9p_0xEw6Ys3PH3-yN3w&s" alt="The Vault" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">The Vault</div>
+                <div class="movie-price">Price: ₹230</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcREJKIgZg5fDrV-o-okfgeXBFlTd4jwq1EPV-3LA_z9aH5ZsM_5p9RH0dY6pNNVgeL8Y9gQEQ" alt="Kaithi" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Kaithi</div>
+                <div class="movie-price">Price: ₹250</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRswG6NZHowsW-JNXViNEDWtLlhbU2hezeURZYUP-h_Azckt1z5pLLBcua_SPRUXLCzuDs6Yw" alt="Master" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Master</div>
+                <div class="movie-price">Price: ₹290</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+    </div>
+    <hr>
+    <div class="movie-container">
+        <!-- Additional 4 movies -->
+        <div class="movie-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYzio2zWvrFYjdmbNMlWCkUI0USSRTFR-kEQ&s" alt="Action" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Action</div>
+                <div class="movie-price">Price: ₹200</div>
+                <a href="/theaters?movie=Vaaranam Aayiram" class="book-btn">Book Now</a>
+
+            </div>
+        </div>
+        <div class="movie-card">
+            <img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQVhs0zWJkL9afwN2gqJJ3vtmX4yJVAeZchddbahTVkHzCi9fyKtXwj0OEcznWUsFRn_VKd" alt="The George" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">The George</div>
+                <div class="movie-price">Price: ₹240</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        <div class="movie-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTd2TF-Qzqpx4561meCbDsRxFWY5OInqHIYA&s" alt="Max" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Max</div>
+                <div class="movie-price">Price: ₹260</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        <div class="movie-card">
+            <img src="https://images.filmibeat.com/img/popcorn/movie_posters/danny-20191203142435-18081.jpg" alt="Danny" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Danny</div>
+                <div class="movie-price">Price: ₹220</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

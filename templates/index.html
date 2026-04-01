@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MovieBuzz - Book Tickets Online</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: #fff;
+    }
+
+    nav {
+      background-color: #1a1a1a;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #00adb5;
+      text-transform: uppercase;
+    }
+
+    nav .menu a {
+      margin: 0 15px;
+      color: #f1f1f1;
+      text-decoration: none;
+      font-size: 16px;
+    }
+
+    nav .menu a:hover {
+      color: #00adb5;
+    }
+    nav .auth-buttons {
+      display: flex;
+      gap: 15px;
+    }
+
+    nav .auth-buttons button {
+      padding: 8px 15px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    nav .auth-buttons .login {
+      background: transparent;
+      color: var(--text-color);
+      border: 1px solid var(--primary-color);
+    }
+
+    nav .auth-buttons .login:hover {
+      background: rgba(0, 173, 181, 0.1);
+    }
+
+    nav .auth-buttons .signup {
+      background: var(--primary-color);
+      color: white;
+    }
+
+    nav .auth-buttons .signup:hover {
+      background-color: #027f85;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px 10px;
+      background-color: #1f1f1f;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 36px;
+      color: #00adb5;
+    }
+
+    #searchInput {
+      margin-top: 20px;
+      padding: 10px;
+      width: 60%;
+      font-size: 16px;
+      border-radius: 6px;
+      border: none;
+      background: #333;
+      color: #fff;
+    }
+
+    section {
+      padding: 20px;
+    }
+
+    section h2 {
+      color: #00adb5;
+      margin-left: 10px;
+    }
+
+    .movie-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+      padding: 10px;
+    }
+
+    .movie-card {
+      background-color: #1f1f1f;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+      transition: transform 0.2s ease;
+    }
+
+    .movie-card:hover {
+      transform: scale(1.03);
+    }
+
+    .image-wrapper {
+  height: 350px; /* Increased from 250px to 350px */
+  overflow: hidden;
+}
+
+.image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensures image covers fully */
+}
+
+
+    .movie-card h3 {
+      padding: 10px 15px 0;
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .movie-card p {
+      padding: 5px 15px;
+      margin: 0;
+      color: #ccc;
+    }
+
+    .movie-card button {
+      display: block;
+      width: 80%;
+      margin: 10px auto 15px;
+      padding: 10px;
+      border: none;
+      background: #00adb5;
+      color: white;
+      font-size: 14px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .movie-card button:hover {
+      background-color: #027f85;
+    }
+    footer {
+      background-color: var(--nav-bg);
+      padding: 40px 5% 20px;
+      color: var(--text-secondary);
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .footer-column h3 {
+      color: var(--primary-color);
+      margin-bottom: 20px;
+      font-size: 18px;
+    }
+
+    .footer-column ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-column ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-column ul li a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .footer-column ul li a:hover {
+      color: var(--primary-color);
+      padding-left: 5px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .social-links a {
+      color: var(--text-secondary);
+      font-size: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+      color: var(--primary-color);
+      transform: translateY(-3px);
+    }
+
+    footer {
+      background-color: #1a1a1a;
+      text-align: center;
+      padding: 20px;
+      color: #888;
+    }
+
+    footer a {
+      color: #00adb5;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+    .copyright {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid var(--secondary-color);
+    }
+
+    .newsletter {
+      margin-top: 20px;
+    }
+
+    .newsletter input {
+      padding: 10px;
+      width: 70%;
+      border: none;
+      border-radius: 5px 0 0 5px;
+      background: var(--secondary-color);
+      color: var(--text-color);
+    }
+
+    .newsletter button {
+      padding: 10px 15px;
+      border: none;
+      background: var(--primary-color);
+      color: white;
+      border-radius: 0 5px 5px 0;
+      cursor: pointer;
+    }
+
+    /* Modal styles */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: var(--card-bg);
+      border-radius: 10px;
+      width: 90%;
+      max-width: 600px;
+      padding: 30px;
+      position: relative;
+      animation: modalFadeIn 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="nav-container">
+          <!-- Mobile Menu Toggle -->
+          <div class="nav-left">
+            <button class="hamburger-menu" id="hamburgerMenu">
+              <i class="fas fa-bars"></i>
+            </button>
+            
+            <!-- Logo with Notification Badge -->
+            <a href="/" class="logo">
+              <i class="fas fa-film"></i>
+              <span>MovieBuzz</span>
+              
+            </a>
+          </div>
+      
+          <!-- Main Navigation -->
+          <div class="nav-center" id="mainMenu">
+            <div class="menu">
+              <a href="#home"><i class="fas fa-home"></i> Home</a>
+              <a href="#movies"><i class="fas fa-ticket-alt"></i> Movies</a>
+              <a href="/theaters listing"><i class="fas fa-map-marker-alt"></i> Theaters</a>
+              <a href="/top trending"><i class="fas fa-calendar-star"></i>Top Trending</a>
+              
+              <!-- Mega Menu for Categories -->
+              <div class="mega-menu">
+                <button class="mega-menu-btn">
+                  <i class="fas fa-layer-group"></i> Categories <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="mega-menu-content">
+                  <div class="mega-menu-column">
+                    <h4><i class="fas fa-language"></i> By Language</h4>
+                    <a href="/tamil movies"><img src="https://flagcdn.com/w20/in.png" alt="Tamil"> Tamil</a>
+                    <a href="/hindi movies"><img src="https://flagcdn.com/w20/in.png" alt="Hindi"> Hindi</a>
+                    <a href="/english movies"><img src="https://flagcdn.com/w20/gb.png" alt="English"> English</a>
+                    <a href="/malayalam movies"><img src="https://flagcdn.com/w20/in.png" alt="Malayalam"> Malayalam</a>
+                  </div>
+                  <div class="mega-menu-column">
+                    <h4><i class="fas fa-theater-masks"></i> By Genre</h4>
+                    <a href="/action movies"><i class="fas fa-explosion"></i> Action</a>
+                    <a href="/love movies"><i class="fas fa-heart"></i> Love</a>
+                    <a href="/comedy movies"><i class="fas fa-laugh"></i> Comedy</a>
+                    <a href="/horror movies"><i class="fas fa-ghost"></i> Horror</a>
+              </div>
+            </div>
+          </div>
+            <!-- User Dropdown -->
+              <div class="user-dropdown">
+                <button class="user-btn">
+                  <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                  </div>
+                  <span class="user-name">Guest</span>
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="user-dropdown-content">
+                  <div class="user-info">
+                    <div class="user-avatar large">
+                      <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                      <strong>Malar</strong>
+                      <small>malar@gmail.com</small>
+                    </div>
+                  </div>
+                  <div class="dropdown-divider"></div>
+                  <a href="/login"><i class="fas fa-sign-in-alt"></i> Logout</a>
+                  <a href="signup.html"><i class="fas fa-user-plus"></i> Register</a>
+                  <div class="dropdown-divider"></div>
+                  <a href="/setting"><i class="fas fa-cog"></i> Settings</a>
+                  <a href="/help"><i class="fas fa-question-circle"></i> Help</a>
+                </div>
+              </div>
+              
+              <!-- Theme Toggle -->
+              <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+      
+      <style>
+        /* Navbar Base Styles */
+        :root {
+          --primary-color: #00adb5;
+          --primary-dark: #027f85;
+          --secondary-color: #393e46;
+          --dark-bg: #121212;
+          --card-bg: #1f1f1f;
+          --nav-bg: #1a1a1a;
+          --text-color: #ffffff;
+          --text-secondary: #cccccc;
+          --light-bg: #f5f5f5;
+          --light-card: #ffffff;
+          --light-text: #333333;
+          --light-nav: #ffffff;
+          --accent-color: #ff2d75;
+          --success-color: #4caf50;
+        }
+      
+        nav {
+          background-color: var(--nav-bg);
+          position: sticky;
+          top: 0;
+          z-index: 1000;
+          box-shadow: 0 2px 15px rgba(0, 0, 0, 0.2);
+          transition: all 0.3s ease;
+        }
+      
+        body.light-mode nav {
+          background-color: var(--light-nav);
+          box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+        }
+      
+        .nav-container {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 0 20px;
+          max-width: 1400px;
+          margin: 0 auto;
+          height: 70px;
+        }
+      
+        /* Nav Left Section */
+        .nav-left {
+          display: flex;
+          align-items: center;
+          gap: 15px;
+        }
+      
+        .hamburger-menu {
+          background: none;
+          border: none;
+          color: var(--text-color);
+          font-size: 20px;
+          cursor: pointer;
+          display: none;
+          padding: 10px;
+          border-radius: 5px;
+          transition: all 0.3s ease;
+        }
+      
+        body.light-mode .hamburger-menu {
+          color: var(--light-text);
+        }
+      
+        .hamburger-menu:hover {
+          background: rgba(0, 173, 181, 0.1);
+          color: var(--primary-color);
+        }
+      
+        .logo {
+          font-size: 24px;
+          font-weight: bold;
+          color: var(--primary-color);
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          text-decoration: none;
+          position: relative;
+        }
+      
+        .logo i {
+          font-size: 28px;
+        }
+      
+        .logo-badge {
+          position: absolute;
+          top: -8px;
+          right: -15px;
+          background: var(--accent-color);
+          color: white;
+          font-size: 10px;
+          padding: 2px 6px;
+          border-radius: 10px;
+          font-weight: bold;
+          text-transform: uppercase;
+        }
+      
+        /* Nav Center Section */
+        .nav-center {
+          flex: 1;
+          display: flex;
+          justify-content: center;
+        }
+      
+        .menu {
+          display: flex;
+          gap: 5px;
+          height: 100%;
+        }
+      
+        .menu a {
+          color: var(--text-color);
+          text-decoration: none;
+          padding: 0 20px;
+          font-weight: 500;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          transition: all 0.3s ease;
+          position: relative;
+          height: 100%;
+        }
+      
+        body.light-mode .menu a {
+          color: var(--light-text);
+        }
+      
+        .menu a:hover, .menu a.active {
+          color: var(--primary-color);
+        }
+      
+        .menu a.active:after {
+          content: '';
+          position: absolute;
+          bottom: 0;
+          left: 20px;
+          right: 20px;
+          height: 3px;
+          background: var(--primary-color);
+          border-radius: 3px 3px 0 0;
+        }
+      
+        /* Mega Menu Styles */
+        .mega-menu {
+          position: relative;
+          height: 100%;
+        }
+      
+        .mega-menu-btn {
+          background: none;
+          border: none;
+          color: var(--text-color);
+          padding: 0 20px;
+          font-size: 16px;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          font-weight: 500;
+          height: 100%;
+          transition: all 0.3s ease;
+        }
+      
+        body.light-mode .mega-menu-btn {
+          color: var(--light-text);
+        }
+      
+        .mega-menu:hover .mega-menu-btn {
+          color: var(--primary-color);
+        }
+      
+        .mega-menu-content {
+          display: none;
+          position: absolute;
+          left: 0;
+          width: 600px;
+          background: var(--card-bg);
+          box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+          border-radius: 0 0 10px 10px;
+          padding: 20px;
+          z-index: 100;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 20px;
+          animation: fadeIn 0.3s ease;
+        }
+      
+        body.light-mode .mega-menu-content {
+          background: var(--light-card);
+          box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+      
+        .mega-menu:hover .mega-menu-content {
+          display: grid;
+        }
+      
+        .mega-menu-column {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+      
+        .mega-menu-column h4 {
+          margin: 0 0 10px;
+          color: var(--primary-color);
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          font-size: 16px;
+        }
+      
+        .mega-menu-column a {
+          color: var(--text-color);
+          text-decoration: none;
+          padding: 8px 12px;
+          border-radius: 5px;
+          transition: all 0.3s ease;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+      
+        body.light-mode .mega-menu-column a {
+          color: var(--light-text);
+        }
+      
+        .mega-menu-column a:hover {
+          background: rgba(0, 173, 181, 0.1);
+          color: var(--primary-color);
+          padding-left: 15px;
+        }
+      
+        .mega-menu-column a img {
+          width: 20px;
+          height: 15px;
+          object-fit: cover;
+          border-radius: 2px;
+        }
+      
+        /* Nav Right Section */
+        .nav-right {
+          display: flex;
+          align-items: center;
+          gap: 15px;
+        }
+      
+        /* Search Styles */
+        .search-container {
+          position: relative;
+        }
+      
+        .search-box {
+          position: relative;
+          width: 250px;
+        }
+      
+        .search-box input {
+          width: 100%;
+          padding: 10px 15px 10px 40px;
+          border: none;
+          border-radius: 30px;
+          background: var(--secondary-color);
+          color: var(--text-color);
+          font-size: 14px;
+          transition: all 0.3s ease;
+        }
+      
+        body.light-mode .search-box input {
+          background: #e0e0e0;
+          color: var(--light-text);
+        }
+      
+        .search-box input:focus {
+          outline: none;
+          box-shadow: 0 0 0 2px var(--primary-color);
+        }
+      
+        .search-submit {
+          position: absolute;
+          left: 15px;
+          top: 50%;
+          transform: translateY(-50%);
+          background: none;
+          border: none;
+          color: var(--text-secondary);
+          cursor: pointer;
+        }
+      
+        .search-results {
+          position: absolute;
+          top: 50px;
+          left: 0;
+          width: 100%;
+          background: var(--card-bg);
+          border-radius: 10px;
+          box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+          padding: 10px 0;
+          display: none;
+          z-index: 100;
+          max-height: 400px;
+          overflow-y: auto;
+        }
+      
+        body.light-mode .search-results {
+          background: var(--light-card);
+          box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+      
+        .search-results.active {
+          display: block;
+        }
+      
+        .search-result-item {
+          padding: 10px 15px;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          cursor: pointer;
+          transition: all 0.3s ease;
+        }
+      
+        .search-result-item:hover {
+          background: rgba(0, 173, 181, 0.1);
+        }
+      
+        .search-result-item img {
+          width: 40px;
+          height: 60px;
+          object-fit: cover;
+          border-radius: 4px;
+        }
+      
+        .search-result-info {
+          flex: 1;
+        }
+      
+        .search-result-info h4 {
+          margin: 0;
+          font-size: 14px;
+          color: var(--text-color);
+        }
+      
+        body.light-mode .search-result-info h4 {
+          color: var(--light-text);
+        }
+      
+        .search-result-info p {
+          margin: 5px 0 0;
+          font-size: 12px;
+          color: var(--text-secondary);
+        }
+      
+        /* User Actions */
+        .user-actions {
+          display: flex;
+          align-items: center;
+          gap: 15px;
+        }
+      
+        .action-btn {
+          color: var(--text-color);
+          text-decoration: none;
+          position: relative;
+          padding: 8px;
+          border-radius: 50%;
+          transition: all 0.3s ease;
+        }
+      
+        body.light-mode .action-btn {
+          color: var(--light-text);
+        }
+      
+        .action-btn:hover {
+          background: rgba(0, 173, 181, 0.1);
+          color: var(--primary-color);
+        }
+      
+        .action-badge {
+          position: absolute;
+          top: -5px;
+          right: -5px;
+          background: var(--accent-color);
+          color: white;
+          font-size: 10px;
+          width: 18px;
+          height: 18px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-weight: bold;
+        }
+      
+        /* User Dropdown */
+        .user-dropdown {
+          position: relative;
+        }
+      
+        .user-btn {
+          background: none;
+          border: none;
+          color: var(--text-color);
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          cursor: pointer;
+          padding: 5px 15px 5px 5px;
+          border-radius: 30px;
+          transition: all 0.3s ease;
+          font-weight: 500;
+        }
+      
+        body.light-mode .user-btn {
+          color: var(--light-text);
+        }
+      
+        .user-btn:hover {
+          background: rgba(0, 173, 181, 0.1);
+        }
+      
+        .user-avatar {
+          width: 32px;
+          height: 32px;
+          background: var(--primary-color);
+          color: white;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+      
+        .user-avatar.large {
+          width: 50px;
+          height: 50px;
+          font-size: 20px;
+        }
+      
+        .user-name {
+          max-width: 100px;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+      
+        .user-dropdown-content {
+          display: none;
+          position: absolute;
+          right: 0;
+          background-color: var(--card-bg);
+          width: 280px;
+          box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+          z-index: 100;
+          border-radius: 10px;
+          padding: 15px 0;
+          animation: fadeIn 0.3s ease;
+        }
+      
+        body.light-mode .user-dropdown-content {
+          background: var(--light-card);
+          box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+      
+        .user-dropdown:hover .user-dropdown-content {
+          display: block;
+        }
+      
+        .user-info {
+          display: flex;
+          align-items: center;
+          gap: 15px;
+          padding: 0 15px 10px;
+          margin-bottom: 10px;
+          border-bottom: 1px solid var(--secondary-color);
+        }
+      
+        body.light-mode .user-info {
+          border-bottom-color: #e0e0e0;
+        }
+      
+        .user-details {
+          flex: 1;
+        }
+      
+        .user-details strong {
+          display: block;
+          font-size: 16px;
+        }
+      
+        .user-details small {
+          color: var(--text-secondary);
+          font-size: 13px;
+        }
+      
+        .user-dropdown-content a {
+          color: var(--text-color);
+          padding: 10px 20px;
+          text-decoration: none;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          transition: all 0.3s ease;
+        }
+      
+        body.light-mode .user-dropdown-content a {
+          color: var(--light-text);
+        }
+      
+        .user-dropdown-content a:hover {
+          background: rgba(0, 173, 181, 0.1);
+          color: var(--primary-color);
+          padding-left: 25px;
+        }
+      
+        .dropdown-divider {
+          height: 1px;
+          background: var(--secondary-color);
+          margin: 10px 0;
+        }
+      
+        body.light-mode .dropdown-divider {
+          background: #e0e0e0;
+        }
+      
+        /* Theme Toggle */
+        .theme-toggle {
+          background: none;
+          border: none;
+          color: var(--text-color);
+          font-size: 20px;
+          cursor: pointer;
+          padding: 8px;
+          border-radius: 50%;
+          transition: all 0.3s ease;
+        }
+      
+        body.light-mode .theme-toggle {
+          color: var(--light-text);
+        }
+      
+        .theme-toggle:hover {
+          background: rgba(0, 173, 181, 0.1);
+          color: var(--primary-color);
+          transform: rotate(30deg);
+        }
+      
+        /* Animations */
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(-10px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+      
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+          .mega-menu-content {
+            width: 500px;
+          }
+          
+          .search-box {
+            width: 200px;
+          }
+        }
+      
+        @media (max-width: 992px) {
+          .hamburger-menu {
+            display: block;
+          }
+          
+          .nav-center {
+            position: fixed;
+            top: 70px;
+            left: -100%;
+            width: 90%;
+            max-width: 350px;
+            height: calc(100vh - 70px);
+            background: var(--nav-bg);
+            flex-direction: column;
+            padding: 20px 0;
+            transition: all 0.3s ease;
+            z-index: 999;
+            overflow-y: auto;
+          }
+          
+          body.light-mode .nav-center {
+            background: var(--light-nav);
+          }
+          
+          .nav-center.active {
+            left: 0;
+          }
+          
+          .menu {
+            flex-direction: column;
+            gap: 5px;
+            padding: 0 15px;
+            height: auto;
+          }
+          
+          .menu a, .mega-menu-btn {
+            padding: 12px 15px;
+            justify-content: flex-start;
+            height: auto;
+          }
+          
+          .menu a.active:after {
+            content: none;
+          }
+          
+          .menu a.active {
+            background: rgba(0, 173, 181, 0.1);
+            border-radius: 5px;
+          }
+          
+          .mega-menu {
+            position: static;
+          }
+          
+          .mega-menu-content {
+            position: static;
+            width: 100%;
+            box-shadow: none;
+            background: transparent;
+            padding: 10px 0 10px 30px;
+            display: none;
+            grid-template-columns: 1fr;
+          }
+          
+          body.light-mode .mega-menu-content {
+            background: transparent;
+          }
+          
+          .mega-menu:hover .mega-menu-content {
+            display: none;
+          }
+          
+          .mega-menu.active .mega-menu-content {
+            display: grid;
+          }
+          
+          .search-box {
+            width: 100%;
+            margin: 15px 0;
+          }
+          
+          .user-name {
+            display: none;
+          }
+          
+          .user-actions {
+            margin-left: auto;
+          }
+        }
+      
+        @media (max-width: 576px) {
+          .nav-container {
+            padding: 0 10px;
+          }
+          
+          .logo span {
+            display: none;
+          }
+          
+          .logo-badge {
+            right: -5px;
+          }
+          
+          .user-dropdown-content {
+            width: 250px;
+            right: -10px;
+          }
+        }
+      </style>
+      
+      <script>
+        // Mobile menu toggle
+        const hamburgerMenu = document.getElementById('hamburgerMenu');
+        const mainMenu = document.getElementById('mainMenu');
+        
+        hamburgerMenu.addEventListener('click', () => {
+          mainMenu.classList.toggle('active');
+          hamburgerMenu.innerHTML = mainMenu.classList.contains('active') ? 
+            '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Mega menu toggle for mobile
+        const megaMenuBtn = document.querySelector('.mega-menu-btn');
+        const megaMenu = document.querySelector('.mega-menu');
+        
+        if (megaMenuBtn && megaMenu) {
+          megaMenuBtn.addEventListener('click', () => {
+            if (window.innerWidth <= 992) {
+              megaMenu.classList.toggle('active');
+            }
+          });
+        }
+        
+        // Search functionality
+        const navSearch = document.getElementById('navSearch');
+        const searchResults = document.querySelector('.search-results');
+        
+        if (navSearch) {
+          navSearch.addEventListener('focus', () => {
+            searchResults.classList.add('active');
+          });
+          
+          navSearch.addEventListener('blur', () => {
+            setTimeout(() => {
+              searchResults.classList.remove('active');
+            }, 200);
+          });
+          
+          navSearch.addEventListener('input', (e) => {
+            // Simulate search results
+            if (e.target.value.length > 0) {
+              searchResults.innerHTML = `
+                <div class="search-result-item">
+                  <img src="https://via.placeholder.com/40x60" alt="Movie">
+                  <div class="search-result-info">
+                    <h4>${e.target.value} Movie</h4>
+                    <p>2023 • Action, Thriller</p>
+                  </div>
+                </div>
+                <div class="search-result-item">
+                  <img src="https://via.placeholder.com/40x60" alt="Movie">
+                  <div class="search-result-info">
+                    <h4>${e.target.value} 2</h4>
+                    <p>2024 • Drama, Romance</p>
+                  </div>
+                </div>
+                <div class="search-result-item">
+                  <img src="https://via.placeholder.com/40x60" alt="Actor">
+                  <div class="search-result-info">
+                    <h4>${e.target.value} Actor</h4>
+                    <p>Actor • 15 movies</p>
+                  </div>
+                </div>
+              `;
+            } else {
+              searchResults.innerHTML = `
+                <div class="search-result-item" style="justify-content: center; color: var(--text-secondary);">
+                  Start typing to search movies, actors, directors...
+                </div>
+              `;
+            }
+          });
+        }
+        
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        // Check for saved theme preference or use preferred color scheme
+        const savedTheme = localStorage.getItem('theme') || 
+                          (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        
+        if (savedTheme === 'light') {
+          body.classList.add('light-mode');
+          themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+        
+        themeToggle.addEventListener('click', () => {
+          body.classList.toggle('light-mode');
+          const isLight = body.classList.contains('light-mode');
+          localStorage.setItem('theme', isLight ? 'light' : 'dark');
+          themeToggle.innerHTML = isLight ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        });
+        
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', (e) => {
+          if (!e.target.closest('.mega-menu') && !e.target.closest('.user-dropdown')) {
+            document.querySelectorAll('.mega-menu.active, .user-dropdown-content').forEach(el => {
+              el.classList.remove('active');
+            });
+          }
+        });
+      </script>
+
+  <header>
+    <h1>🎬 Movie Ticket Booking</h1>
+    <input type="text" id="searchInput" placeholder="Search for movies..." oninput="searchMovies()" />
+  </header>
+
+  <section>
+    <h2>Now Showing</h2>
+    <div class="movie-grid" id="nowShowing"></div>
+  </section>
+
+  <section>
+    <h2>Love Movies</h2>
+    <div class="movie-grid" id="loveMovies"></div>
+  </section>
+
+  <section>
+    <h2>Action Movies</h2>
+    <div class="movie-grid" id="actionMovies"></div>
+  </section>
+
+  <section>
+    <h2>Horror Movies</h2>
+    <div class="movie-grid" id="horrorMovies"></div>
+  </section>
+
+  <section>
+    <h2>Fantasy Movies</h2>
+    <div class="movie-grid" id="fantasyMovies"></div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 MovieBuzz | 
+      <a href="/aboutus">About Us</a> | 
+      <a href="/contactus">Contact</a> | 
+      <a href="/privacy-policy">Privacy Policy</a>
+    </p>
+  </footer>
+
+  <script>
+    const movieData = {
+      nowShowing: [
+        { title: "Vaaranam Aayiram", image: "/static/images/images1.jpg", price: "300" },
+        { title: "Dragon", image: "/static/images/images2.jpg", price: "350" },
+        { title: "Good Bad Ugly", image: "/static/images/images3.jpg", price: "500" },
+        { title: "Conjuring Kannappan", image: "/static/images/images4.jpg", price: "250" },
+        { title: "Amaran", image: "/static/images/images5.jpg", price: "300" }
+      ],
+      loveMovies: [
+        { title: "Joe", image: "/static/images/love1.jpg", price: "300" },
+        { title: "Kumki", image: "/static/images/love2.jpg", price: "200" },
+        { title: "Sita Raman", image: "/static/images/love4.jpg", price: "350" },
+        { title: "Remo", image: "/static/images/love5.jpg", price: "250" },
+        { title: "Thiruchitrambalam", image: "/static/images/love6.jpg", price: "400" }
+      ],
+      actionMovies: [
+        { title: "Amaran", image: "/static/images/action1.jpg", price: "300" },
+        { title: "Vidamuyarchi", image: "/static/images/action2.jpg", price: "450" },
+        { title: "Vikram", image: "/static/images/action3.jpg", price: "250" },
+        { title: "War", image: "/static/images/action4.jpg", price: "250" },
+        { title: "Action", image: "/static/images/action5.jpg", price: "200" }
+      ],
+      horrorMovies: [
+        { title: "Pisasu", image: "/static/images/horror1.jpg", price: "250" },
+        { title: "Demonte Colony", image: "/static/images/horror2.jpg", price: "200" },
+        { title: "Iruttu", image: "/static/images/horror3.jpg", price: "300" },
+        { title: "Maya", image: "/static/images/horror4.jpg", price: "250" },
+        { title: "Bayama Iruku", image: "/static/images/horror5.jpg", price: "200" }],
+      fantasyMovies:  [
+        { title: "The Lion King", image: "/static/images/fantasy1.jpg", price: "450" },
+        { title: "Secret of the Wings", image: "/static/images/fantasy2.jpg", price: "250" },
+        { title: "Frozen", image: "/static/images/fantasy3.jpg", price: "300" },
+        { title: "The Golden Compass", image: "/static/images/fantasy4.jpg", price: "250" },
+        { title: "Hari Potter", image: "/static/images/fantasy5.jpg", price: "500" }]
+    };
+
+    function renderMovies(category, containerId) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  movieData[category].forEach(movie => {
+    const card = document.createElement("div");
+    card.className = "movie-card";
+    card.innerHTML = `
+      <div class="image-wrapper">
+        <img src="${movie.image}" alt="${movie.title}">
+      </div>
+      <h3>${movie.title}</h3>
+      <p>Price: ₹${movie.price}</p>
+      <button onclick="window.location.href='/theaters?movie=${encodeURIComponent(movie.title)}'">Book Now</button>
+
+    `;
+    container.appendChild(card);
+  });
+}
+ renderMovies('nowShowing', 'nowShowing');
+    renderMovies('loveMovies', 'loveMovies');
+    renderMovies('actionMovies', 'actionMovies');
+    renderMovies('horrorMovies', 'horrorMovies');
+    renderMovies('fantasyMovies', 'fantasyMovies');
+
+    function searchMovies() {
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      const allMovies = [
+        ...movieData.nowShowing,
+        ...movieData.loveMovies,
+        ...movieData.actionMovies,
+        ...movieData.horrorMovies,
+        ...movieData.fantasyMovies
+      ];
+
+      const container = document.getElementById("nowShowing");
+      container.innerHTML = "";
+      const filtered = allMovies.filter(movie => movie.title.toLowerCase().includes(query));
+      filtered.forEach(movie => {
+        const card = document.createElement("div");
+        card.className = "movie-card";
+        card.innerHTML = `
+          <div class="image-wrapper">
+            <img src="${movie.image}" alt="${movie.title}">
+          </div>
+          <h3>${movie.title}</h3>
+          <p>Price: ₹${movie.price}</p>
+          <button>Book Now</button>
+        `;
+        container.appendChild(card);
+      });
+    }
+  </script>
+  <footer>
+    <div class="footer-content">
+      <div class="footer-column">
+        <h3>MovieBuzz</h3>
+        <p>Your one-stop destination for all movie ticket bookings. Experience the magic of cinema like never before with our premium selection of films across languages and genres.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-telegram"></i></a>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/">Movies</a></li>
+          <li><a href="/theaters listing">Theaters</a></li>
+          <li><a href="/offers">Offers</a></li>
+          <li><a href="/aboutus">About Us</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="/terms and service">Terms of Service</a></li>
+          <li><a href="/privacy policy">Privacy Policy</a></li>
+          <li><a href="/refund">Refund Policy</a></li>
+          <li><a href="/cookies">Cookie Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Newsletter</h3>
+        <p>Subscribe to get updates on new releases and special offers.</p>
+        <div class="newsletter">
+          <input type="email" placeholder="Your email address">
+          <button>Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>&copy; 2025 MovieBuzz. All Rights Reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOVIEBUZZ - Horror Movies</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        header {
+            background-color: #00adb5;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            text-align: center;
+            margin: 20px 0;
+            color: #d92323;
+        }
+        
+        .movie-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            padding: 0 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .movie-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 250px;
+            transition: transform 0.3s;
+        }
+        
+        .movie-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .movie-poster {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            background-color: #eee;
+        }
+        
+        .movie-info {
+            padding: 15px;
+        }
+        
+        .movie-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #222;
+        }
+        
+        .movie-price {
+            color: #d92323;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        
+        .book-btn {
+    display: block;
+    text-align: center;
+    width: 100%;
+    padding: 10px;
+    background-color: #00adb5;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+    .book-btn:hover {
+            background-color: #00adb5;
+        }
+        
+        hr {
+            margin: 40px auto;
+            width: 80%;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>MOVIEBUZZ</h1>
+        <h2>Horror Movies</h2>
+    </header>
+    
+    <div class="movie-container">
+        <!-- First 10 movies -->
+        <div class="movie-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3R6tjgVIB8YrvsdsdUAbxwWJJ-kbMqCTkOQ&s" alt="Kingston" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Kingston</div>
+                <div class="movie-price">Price: ₹250</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQITQZ_fPWjsPVyd7n2a1H51VfUlbJ4LfPhJA&s" alt="Pechi" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Pechi</div>
+                <div class="movie-price">Price: ₹280</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLnTIPf5oKuB2zUJo6ezLT2dFe2NrWh8UyiG41ZhziPKrFe4CfTinxXHV40oEhY_96TX4&usqp=CAU" alt="Black" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Black</div>
+                <div class="movie-price">Price: ₹220</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0h1OnoJ-yAbKXkPpZOXzjdpa0G3LEZZcuCw&s" alt="Conjuring Kannappan" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Conjuring Kannappan</div>
+                <div class="movie-price">Price: ₹240</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4iGrVLni1p3IX0BRqyrP48KSdgEu9TRIfoQ&s" alt="The House Next Door" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">The House Next Door</div>
+                <div class="movie-price">Price: ₹260</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9pHFPY2rXNKNISZ8V3yTMCcym70l8FF6XMQ&s" alt="Psycho" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Psycho</div>
+                <div class="movie-price">Price: ₹300</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://i.ytimg.com/vi/NOHwjjGfdXM/maxresdefault.jpg" alt="Baby" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Baby</div>
+                <div class="movie-price">Price: ₹270</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRox_rgOIYvoKVtoq-1trXbDW1qmHEQ-q4a3g&s" alt="Guardian" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Guardian</div>
+                <div class="movie-price">Price: ₹230</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQx5otvWFTPVMyWmpMp-IdnjEvENwSb5DgNAA&s" alt="Devil" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Devil</div>
+                <div class="movie-price">Price: ₹250</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="data:image/jpeg;base64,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" alt="Pizza" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Pizza</div>
+                <div class="movie-price">Price: ₹290</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+    </div>
+    <hr>
+    <div class="movie-container">
+        <!-- Additional 4 movies -->
+        <div class="movie-card">
+            <img src="https://play-lh.googleusercontent.com/WmWiWqa_-Ymz9d_QczfXw9nZ4OKxFftJj1U6DoPU8aUce8sReBUyEVGHIp91IepggnEt" alt="Aranmanai" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Aranmanai</div>
+                <div class="movie-price">Price: ₹200</div>
+                <a href="/theaters?movie=Vaaranam Aayiram" class="book-btn">Book Now</a>
+
+            </div>
+        </div>
+        <div class="movie-card">
+            <img src="https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p15449127_p_v10_aa.jpg" alt="Ayirathil Oruvan" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Ayirathil Oruvan</div>
+                <div class="movie-price">Price: ₹240</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        <div class="movie-card">
+            <img src="https://assets-in.bmscdn.com/iedb/movies/images/mobile/thumbnail/xlarge/sivaji-the-boss-et00012276-11-12-2019-01-37-34.jpg" alt="Sivaji" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Sivaji</div>
+                <div class="movie-price">Price: ₹260</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        <div class="movie-card">
+            <img src="https://bestsimilar.com/img/movie/thumb/35/32871.jpg" alt="Anniyan" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Anniyan</div>
+                <div class="movie-price">Price: ₹220</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

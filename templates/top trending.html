@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Trending Movies | Book Tickets Online</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        header {
+            background-color: #00adb5;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #e50914;
+        }
+        
+        nav {
+            background-color: #00adb5;
+            padding: 15px 0;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        nav ul li {
+            margin: 5px 15px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #e50914;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #333;
+            font-size: 2.5rem;
+        }
+        
+        h2 {
+            margin: 30px 0 20px;
+            color: #e50914;
+            border-bottom: 2px solid #e50914;
+            padding-bottom: 10px;
+        }
+        
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .movie-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .movie-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .movie-poster {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+        
+        .movie-info {
+            padding: 15px;
+        }
+        
+        .movie-title {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        
+        .movie-language {
+            display: inline-block;
+            background-color: #00adb5;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-bottom: 8px;
+        }
+        
+        .movie-genre {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .movie-price {
+            font-weight: bold;
+            color: #e50914;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        
+        .book-btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background-color: #00adb5;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .book-btn:hover {
+            background-color: #b00710;
+        }
+         
+        @media (max-width: 768px) {
+            .movie-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">MovieBuzz</div>
+        <p></p>
+    </header>
+    
+    
+    <div class="container">
+        <h1>Top Trending Movies </h1>
+        
+        <!-- Tamil Movies -->
+        <h2>Tamil Blockbusters</h2>
+        <div class="movie-grid">
+            <div class="movie-card">
+                <img src="https://bsmedia.business-standard.com/_media/bs/img/article/2025-03/18/full/1742302125-1155.png?im=FitAndFill=(826,465)" alt="Leo" class="movie-poster">
+                <div class="movie-info">
+                    <h3 class="movie-title">Dragon</h3>
+                    <span class="movie-language">TAMIL</span>
+                    <p class="movie-genre">Love, Comedy</p>
+                    <p class="movie-price">₹400</p>
+                    <button class="book-btn">Book Now</button>
+                </div>
+            </div>
+            
+            <div class="movie-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4IX3hAEETDGnLXPDneIrDWB_PWJM2UZYIlQ&s" alt="Jailer" class="movie-poster">
+                <div class="movie-info">
+                    <h3 class="movie-title">Jailer</h3>
+                    <span class="movie-language">TAMIL</span>
+                    <p class="movie-genre">Action, Comedy</p>
+                    <p class="movie-price">₹350</p>
+                    <button class="book-btn">Book Now</button>
+                </div>
+            </div>
+            
+            <div class="movie-card">
+                <img src="https://pbs.twimg.com/media/FWy2hXcakAEzRHY.jpg" alt="Captain Miller" class="movie-poster">
+                <div class="movie-info">
+                    <h3 class="movie-title">Captain Miller</h3>
+                    <span class="movie-language">TAMIL</span>
+                    <p class="movie-genre">Action, Period</p>
+                    <p class="movie-price">₹380</p>
+                    <button class="book-btn">Book Now</button>
+                </div>
+            </div>
+            
+            <div class="movie-card">
+                <img src="https://play-lh.googleusercontent.com/b30fbaEHahLWuSfUU4UY5eCSNAH_IJms5tKpziF2EyQamXOI0KuNDA6xitf5hY8KyiV1qyhVaADiC98lXw0" alt="Ayalaan" class="movie-poster">
+                <div class="movie-info">
+                    <h3 class="movie-title">Dada</h3>
+                    <span class="movie-language">TAMIL</span>
+                    <p class="movie-genre">Romance, Drama</p>
+                    <p class="movie-price">₹390</p>
+                    <button class="book-btn">Book Now</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- English Movies -->
+        <h2>Hollywood Hits</h2>
+        <div class="movie-grid">
+            <div class="movie-card">
+                <img src="https://m.media-amazon.com/images/M/MV5BMDdmMTBiNTYtMDIzNi00NGVlLWIzMDYtZTk3MTQ3NGQxZGEwXkEyXkFqcGdeQXVyMzMwOTU5MDk@._V1_.jpg" alt="Oppenheimer" class="movie-poster">
+                <div class="movie-info">
+                    <h3 class="movie-title">Oppenheimer</h3>
+                    <span class="movie-language">ENGLISH</span>
+                    <p class="movie-genre">Biography, Drama</p>
+                    <p class="movie-price">₹250 - ₹500</p>
+                    <button class="book-btn">Book Now</button>
+                </div>
+            </div>
+            
+            <div class="movie-card">
+                <img src="https://m.media-amazon.com/images/M/MV5BZWMyYzFjYTYtNTRjYi00OGExLWE2YzgtOGRmYjAxZTU3NzBiXkEyXkFqcGdeQXVyMzQ0MzA0NTM@._V1_FMjpg_UX1000_.jpg" alt="Spider-Man: No Way Home" class="movie-poster">
+                <div class="movie-info">
+                    <h3 class="movie-title">Spider-Man: No Way Home</h3>
+                    <span class="movie-language">ENGLISH</span>
+                    <p class="movie-genre">Action, Adventure</p>
+                    <p class="movie-price">₹230 - ₹480</p>
+                    <button class="book-btn">Book Now</button>
+                </div>
+            </div>
+            
+            <div class="movie-card">
+                <img src="https://m.media-amazon.com/images/M/MV5BNDYxNjQyMjAtNTdiOS00NGYwLWFmNTAtNThmYjU5ZGI2YTI1XkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg" alt="The Batman" class="movie-poster">
+                <div class="movie-info">
+                    <h3 class="movie-title">The Batman</h3>
+                    <span class="movie-language">ENGLISH</span>
+                    <p class="movie-genre">Action, Crime</p>
+                    <p class="movie-price">₹220 - ₹450</p>
+                    <button class="book-btn">Book Now</button>
+                </div>
+            </div>
+            
+            <div class="movie-card">
+                <img src="https://m.media-amazon.com/images/M/MV5BNzQ1ODUzYjktMzRiMS00ODNiLWI4NzQtOTRiN2VlNTNmODFjXkEyXkFqcGdeQXVyMTkxNjUyNQ@@._V1_FMjpg_UX1000_.jpg" alt="Mission: Impossible 7" class="movie-poster">
+                <div class="movie-info">
+                    <h3 class="movie-title">Mission: Impossible 7</h3>
+                    <span class="movie-language">ENGLISH</span>
+                    <p class="movie-genre">Action, Thriller</p>
+                    <p class="movie-price">₹240 - ₹490</p>
+                    <button class="book-btn">Book Now</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Malayalam Movies -->
+        <h2>Malayalam Specials</h2>
+        <div class="movie-grid">
+            <div class="movie-card">
+                <img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRtDk2nDidlUBpsu6Ih6GiM2tNlKTb3bqqNXuAEBvJDKT8s--0gDnaantskLYi5WnITHFSb" alt="Premalu" class="movie-poster">
+                <div class="movie-info">
+                    <h3 class="movie-title">Premam</h3>
+                    <span class="movie-language">MALAYALAM</span>
+                    <p class="movie-genre">Romance, Comedy</p>
+                    <p class="movie-price">₹300</p>
+                    <button class="book-btn">Book Now</button>
+                </div>
+            </div>
+            
+            <div class="movie-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTb_AXj6Xzj5A8pe5iDDhZj0x2K2Ch4GMRRNQ&s" alt="Manjummel Boys" class="movie-poster">
+                <div class="movie-info">
+                    <h3 class="movie-title">Manjummel Boys</h3>
+                    <span class="movie-language">MALAYALAM</span>
+                    <p class="movie-genre">Adventure, Drama</p>
+                    <p class="movie-price">₹140 - ₹320</p>
+                    <button class="book-btn">Book Now</button>
+                </div>
+            </div>
+            
+            <div class="movie-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgxDGRAG5IwlBi6br7mcuJWXDbUUj0LP8EoQ&s" alt="Aavesham" class="movie-poster">
+                <div class="movie-info">
+                    <h3 class="movie-title">Officer</h3>
+                    <span class="movie-language">MALAYALAM</span>
+                    <p class="movie-genre">Drama, Thriller</p>
+                    <p class="movie-price">₹200</p>
+                    <button class="book-btn">Book Now</button>
+                </div>
+            </div>
+            
+            <div class="movie-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXR1CoK_M4c3wLvKzNtatW-5Zl6hm9MObh5g&s" alt="Bramayugam" class="movie-poster">
+                <div class="movie-info">
+                    <h3 class="movie-title">OTT</h3>
+                    <span class="movie-language">MALAYALAM</span>
+                    <p class="movie-genre">Horror, Action</p>
+                    <p class="movie-price">₹150 - ₹330</p>
+                    <button class="book-btn">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</body>
+</html>

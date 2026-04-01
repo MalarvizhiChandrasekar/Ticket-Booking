@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOVIEBUZZ - Malayalam Movies</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        header {
+            background-color: #00adb5;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            text-align: center;
+            margin: 20px 0;
+            color: #d92323;
+        }
+        
+        .movie-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            padding: 0 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .movie-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 250px;
+            transition: transform 0.3s;
+        }
+        
+        .movie-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .movie-poster {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            background-color: #eee;
+        }
+        
+        .movie-info {
+            padding: 15px;
+        }
+        
+        .movie-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #222;
+        }
+        
+        .movie-price {
+            color: #d92323;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        
+        .book-btn {
+    display: block;
+    text-align: center;
+    width: 100%;
+    padding: 10px;
+    background-color: #00adb5;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+        
+        .book-btn:hover {
+            background-color: #008c94;
+        }
+        
+        hr {
+            margin: 40px auto;
+            width: 80%;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>MOVIEBUZZ</h1>
+        <h2>Malayalam Movies</h2>
+    </header>
+    
+    <div class="movie-container">
+        <!-- First 10 Malayalam movies -->
+        <div class="movie-card">
+            <img src="https://assets-in.bmscdn.com/iedb/movies/images/mobile/thumbnail/xlarge/premalu-telugu-et00389637-1709549109.jpg" alt="Premalu" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Premalu</div>
+                <div class="movie-price">Price: ₹250</div>
+                <a href="theaters.html" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT12ydjC8Yg3XDJbSWzlEzXQcX8jLysbH6P_Q&s" alt="Aavesham" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Aavesham</div>
+                <div class="movie-price">Price: ₹280</div>
+                <a href="theaters.html" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTb_AXj6Xzj5A8pe5iDDhZj0x2K2Ch4GMRRNQ&s" alt="Manjummel Boys" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Manjummel Boys</div>
+                <div class="movie-price">Price: ₹220</div>
+                <a href="theaters.html" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://static.wixstatic.com/media/5fe414_f7a7901bd28f43969d8f60e8d1b55eb0~mv2.jpg/v1/fill/w_568,h_650,al_c,lg_1,q_85,enc_avif,quality_auto/5fe414_f7a7901bd28f43969d8f60e8d1b55eb0~mv2.jpg" alt="Bramayugam" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Bramayugam</div>
+                <div class="movie-price">Price: ₹240</div>
+                <a href="theaters.html" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://i.pinimg.com/736x/fc/28/ff/fc28ff31e7f4d6074303068a5bcb7342.jpg" alt="RDX" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">RDX</div>
+                <div class="movie-price">Price: ₹260</div>
+                <a href="theaters.html" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://assets-in.bmscdn.com/iedb/movies/images/mobile/thumbnail/xlarge/2018-et00357072-1681718285.jpg" alt="2018" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">2018</div>
+                <div class="movie-price">Price: ₹300</div>
+                <a href="theaters.html" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-JRLjlpw8YUbRHEeUKi3JNb92Otz8TZE1kdRtYtEOa6HM6CnsZXKtNuRS_xTvSStnJoY&usqp=CAU" alt="Kumari" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Kumari</div>
+                <div class="movie-price">Price: ₹270</div>
+                <a href="theaters.html" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://assets-in.bmscdn.com/iedb/movies/images/mobile/thumbnail/xlarge/neru-et00379301-1702460365.jpg" alt="Neru" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Neru</div>
+                <div class="movie-price">Price: ₹230</div>
+                <a href="theaters.html" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2qVzYg5R_R7XKRcmeW7zsACpXtZIZ5Ml1qA&salt" alt="Kannur Squad" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Kannur Squad</div>
+                <div class="movie-price">Price: ₹250</div>
+                <a href="theaters.html" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/original/2MKhOj69Xt0Sh5mEghS0mI9NAZI.jpg" alt="Romancham" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Romancham</div>
+                <div class="movie-price">Price: ₹290</div>
+                <a href="theaters.html" class="book-btn">Book Now</a>
+            </div>
+        </div>
+    </div>
+    
+    <hr>
+    
+    <div class="movie-container">
+        <!-- Additional 4 Malayalam movies -->
+        <div class="movie-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLcSd29VB8WO8In19-qJYv2bo-UgldPYTc0w&s" alt="Drishyam" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Drishyam</div>
+                <div class="movie-price">Price: ₹200</div>
+                <a href="theaters.html" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://resizing.flixster.com/s5Xq_n2qMrf_qn62_TUqZz_ttfA=/fit-in/352x330/v2/https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p10859350_v_h9_aa.jpg" alt="Bangalore Days" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Bangalore Days</div>
+                <div class="movie-price">Price: ₹240</div>
+                <a href="theaters.html" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPUpqJU-F2h-Ki_3gaGEcBwT-u0bo1EE7Cyw&s" alt="Lucifer" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Lucifer</div>
+                <div class="movie-price">Price: ₹260</div>
+                <a href="theaters.html" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://st1.bollywoodlife.com/wp-content/uploads/2016/10/Pulimurugan-6.jpg" alt="Pulimurugan" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Pulimurugan</div>
+                <div class="movie-price">Price: ₹220</div>
+                <a href="theaters.html" class="book-btn">Book Now</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

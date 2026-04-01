@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Theaters Showing - <span id="movieTitle"></span></title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f5f5f5; }
+    .container { max-width: 800px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    h1 { color: #e50914; text-align: center; margin-bottom: 30px; }
+    .theater { padding: 15px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+    .theater:last-child { border-bottom: none; }
+    .theater-name { font-weight: bold; font-size: 18px; color: #333; }
+    .showtimes { display: flex; gap: 10px; flex-wrap: wrap; }
+    .time-btn { 
+      background: #e50914; color: white; border: none; padding: 5px 10px;
+      border-radius: 4px; cursor: pointer; font-size: 14px;
+    }
+    .time-btn:hover { background: #f40612; }
+    .back-btn { 
+      display: block; text-align: center; margin-top: 20px; 
+      color: #e50914; text-decoration: none; font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Theaters Showing <span id="movieTitle"></span></h1>
+    
+
+    <div id="theatersList">
+      <!-- Theater data will be inserted here by JavaScript -->
+    </div>
+    
+    <a href="/index" href="/tamil movies" href="/malayalam movies" href="/english movies" href="/hindi movies"  class="back-btn">← Back to All Movies</a>
+    
+  </div>
+
+  <script>
+    // Get movie from URL parameter
+    const urlParams = new URLSearchParams(window.location.search);
+    const movieName = urlParams.get('movie');
+    
+    // Theater data (would normally come from a database)
+    const theaterData = {
+      "Vaaranam Aayiram": [
+        { name: "PVR Cinemas", times: ["10:00 AM", "1:00 PM", "4:00 PM"] },
+        { name: "INOX Multiplex", times: ["11:30 AM", "3:00 PM"] }
+      ],
+      "Dragon": [
+        { name: "Cinepolis", times: ["9:30 AM", "12:30 PM", "3:30 PM", "6:30 PM"] },
+        { name: "PVR Cinemas", times: ["11:00 AM", "2:00 PM", "5:00 PM"] }
+      ],
+      "Good Bad Ugly": [
+        { name: "INOX Multiplex", times: ["10:30 AM", "1:30 PM", "7:00 PM"] },
+        { name: "DNC Multiplex", times: ["12:00 AM", "4:00 AM", "6:30 PM", "11:00 PM"]}
+      ],
+      "Conjuring Kannappan": [
+        { name: "PVR Cinemas", times: ["10:15 AM", "1:15 PM", "4:15 PM"] },
+        { name: "Cinepolis", times: ["11:45 AM", "3:15 PM"] }
+      ],
+      "Amaran": [
+        { name: "INOX Multiplex", times: ["9:00 AM", "12:00 PM", "3:00 PM", "6:00 PM"] }
+      ],
+      "Joe": [
+        { name: "Sindhu Muliplex", times: ["7:00 AM", "11:00 AM", "4:00 PM", "10:00 PM"]},
+        { name: "Cinepolis", times: ["8:00 AM", "1:30 PM", "11:00 PM"]}
+      ],
+      "Kumki": [
+        { name: "Maharaja Multiplex", times: ["2:00 AM", "12:00 PM", "6:00PM"]}
+      ],
+      "Sita Raman": [
+        { name: "PVR Cinemas", times: ["6:00 AM", "10:30 AM"]},
+        {name: "INOX Cinemas", times: ["11:00 AM", "2:00 PM", "6.30 PM"]}
+      ],
+      "Remo": [
+        { name: "PVR Cinemas", times: ["10:00 AM", "1:00 PM", "4:00 PM"] },
+        { name: "INOX Multiplex", times: ["11:30 AM", "3:00 PM"] }
+      ],
+      "Thiruchitrambalam": [
+        { name: "Cinepolis", times: ["9:30 AM", "12:30 PM", "3:30 PM", "6:30 PM"] },
+        { name: "PVR Cinemas", times: ["11:00 AM", "2:00 PM", "5:00 PM"] }
+      ],
+      "Amaran": [
+        { name: "INOX Multiplex", times: ["10:30 AM", "1:30 PM", "7:00 PM"] }
+      ],
+      "Vidamuyarchi": [
+        { name: "PVR Cinemas", times: ["10:15 AM", "1:15 PM", "4:15 PM"] },
+        { name: "Cinepolis", times: ["11:45 AM", "3:15 PM"] }
+      ],
+      "Vikram": [
+        { name: "INOX Multiplex", times: ["9:00 AM", "12:00 PM", "3:00 PM", "6:00 PM"] }
+      ],
+      "War": [
+        { name: "Sindhu Muliplex", times: ["7:00 AM", "11:00 AM", "4:00 PM", "10:00 PM"]},
+        { name: "Cinepolis", times: ["8:00 AM", "1:30 PM", "11:00 PM"]}
+      ],
+      "Action": [
+        { name: "Maharaja Multiplex", times: ["2:00 AM", "12:00 PM", "6:00PM"]}
+      ],
+      "Pisasu": [
+        { name: "PVR Cinemas", times: ["6:00 AM", "10:30 AM"]},
+        {name: "INOX Cinemas", times: ["11:00 AM", "2:00 PM", "6.30 PM"]}
+      ],
+      "Demonte Colony": [
+        { name: "PVR Cinemas", times: ["10:00 AM", "1:00 PM", "4:00 PM"] },
+        { name: "INOX Multiplex", times: ["11:30 AM", "3:00 PM"] }
+      ],
+      "Iruttu": [
+        { name: "Cinepolis", times: ["9:30 AM", "12:30 PM", "3:30 PM", "6:30 PM"] },
+        { name: "PVR Cinemas", times: ["11:00 AM", "2:00 PM", "5:00 PM"] }
+      ],
+      "Maya": [
+        { name: "INOX Multiplex", times: ["10:30 AM", "1:30 PM", "7:00 PM"] }
+      ],
+      "Bayama Irukku": [
+        { name: "PVR Cinemas", times: ["10:15 AM", "1:15 PM", "4:15 PM"] },
+        { name: "Cinepolis", times: ["11:45 AM", "3:15 PM"] }
+      ],
+      "The Lion King": [
+        { name: "INOX Multiplex", times: ["9:00 AM", "12:00 PM", "3:00 PM", "6:00 PM"] }
+      ],
+      "Secret of the Wings": [
+        { name: "Sindhu Muliplex", times: ["7:00 AM", "11:00 AM", "4:00 PM", "10:00 PM"]},
+        { name: "Cinepolis", times: ["8:00 AM", "1:30 PM", "11:00 PM"]}
+      ],
+      "Frozen": [
+        { name: "Maharaja Multiplex", times: ["2:00 AM", "12:00 PM", "6:00PM"]}
+      ],
+      "The Golden Compass": [
+        { name: "PVR Cinemas", times: ["6:00 AM", "10:30 AM"]},
+        {name: "INOX Cinemas", times: ["11:00 AM", "2:00 PM", "6.30 PM"]}
+      ],
+      "Hari Potter": [
+        { name: "PVR Cinemas", times: ["10:00 AM", "1:00 PM", "4:00 PM"] },
+        { name: "INOX Multiplex", times: ["11:30 AM", "3:00 PM"] }
+      ],
+      "Vaaranam Aayiram": [
+        { name: "Cinepolis", times: ["9:30 AM", "12:30 PM", "3:30 PM", "6:30 PM"] },
+        { name: "PVR Cinemas", times: ["11:00 AM", "2:00 PM", "5:00 PM"] }
+      ],
+      "Dragon": [
+        { name: "INOX Multiplex", times: ["10:30 AM", "1:30 PM", "7:00 PM"] }
+      ],
+      "Good Bad Ugly": [
+        { name: "PVR Cinemas", times: ["10:15 AM", "1:15 PM", "4:15 PM"] },
+        { name: "Cinepolis", times: ["11:45 AM", "3:15 PM"] }
+      ],
+      "Conjuring Kannappan": [
+        { name: "INOX Multiplex", times: ["9:00 AM", "12:00 PM", "3:00 PM", "6:00 PM"] }
+      ],
+      "Amaran": [
+        { name: "Sindhu Muliplex", times: ["7:00 AM", "11:00 AM", "4:00 PM", "10:00 PM"]},
+        { name: "Cinepolis", times: ["8:00 AM", "1:30 PM", "11:00 PM"]}
+      ],
+      "Ponniyin Selvan": [
+        { name: "Maharaja Multiplex", times: ["2:00 AM", "12:00 PM", "6:00PM"]}
+      ],
+      "Vikaram": [
+        { name: "PVR Cinemas", times: ["6:00 AM", "10:30 AM"]},
+        {name: "INOX Cinemas", times: ["11:00 AM", "2:00 PM", "6.30 PM"]}
+      ],
+      "Jai Bhim": [
+        { name: "PVR Cinemas", times: ["10:00 AM", "1:00 PM", "4:00 PM"] },
+        { name: "INOX Multiplex", times: ["11:30 AM", "3:00 PM"] }
+      ],
+      "Kaithi": [
+        { name: "Cinepolis", times: ["9:30 AM", "12:30 PM", "3:30 PM", "6:30 PM"] },
+        { name: "PVR Cinemas", times: ["11:00 AM", "2:00 PM", "5:00 PM"] }
+      ],
+      "Master": [
+        { name: "INOX Multiplex", times: ["10:30 AM", "1:30 PM", "7:00 PM"] },
+        { name: "DNC Multiplex", times: ["12:00 AM", "4:00 AM", "6:30 PM", "11:00 PM"]}
+      ],
+      "Aranmanai": [
+        { name: "PVR Cinemas", times: ["10:15 AM", "1:15 PM", "4:15 PM"] },
+        { name: "Cinepolis", times: ["11:45 AM", "3:15 PM"] }
+      ],
+      "Ayirathil Oruvan": [
+        { name: "INOX Multiplex", times: ["9:00 AM", "12:00 PM", "3:00 PM", "6:00 PM"] }
+      ],
+      "Sivaji": [
+        { name: "Sindhu Muliplex", times: ["7:00 AM", "11:00 AM", "4:00 PM", "10:00 PM"]},
+        { name: "Cinepolis", times: ["8:00 AM", "1:30 PM", "11:00 PM"]}
+      ],
+      "Anniyan": [
+        { name: "Maharaja Multiplex", times: ["2:00 AM", "12:00 PM", "6:00PM"]}
+      ],
+      "Sita Raman": [
+        { name: "PVR Cinemas", times: ["6:00 AM", "10:30 AM"]},
+        {name: "INOX Cinemas", times: ["11:00 AM", "2:00 PM", "6.30 PM"]}
+      ],
+      "Remo": [
+        { name: "PVR Cinemas", times: ["10:00 AM", "1:00 PM", "4:00 PM"] },
+        { name: "INOX Multiplex", times: ["11:30 AM", "3:00 PM"] }
+      ],
+      "Thiruchitrambalam": [
+        { name: "Cinepolis", times: ["9:30 AM", "12:30 PM", "3:30 PM", "6:30 PM"] },
+        { name: "PVR Cinemas", times: ["11:00 AM", "2:00 PM", "5:00 PM"] }
+      ],
+      "Amaran": [
+        { name: "INOX Multiplex", times: ["10:30 AM", "1:30 PM", "7:00 PM"] }
+      ],
+      "Vidamuyarchi": [
+        { name: "PVR Cinemas", times: ["10:15 AM", "1:15 PM", "4:15 PM"] },
+        { name: "Cinepolis", times: ["11:45 AM", "3:15 PM"] }
+      ],
+      "Vikram": [
+        { name: "INOX Multiplex", times: ["9:00 AM", "12:00 PM", "3:00 PM", "6:00 PM"] }
+      ],
+      "War": [
+        { name: "Sindhu Muliplex", times: ["7:00 AM", "11:00 AM", "4:00 PM", "10:00 PM"]},
+        { name: "Cinepolis", times: ["8:00 AM", "1:30 PM", "11:00 PM"]}
+      ],
+      "Action": [
+        { name: "Maharaja Multiplex", times: ["2:00 AM", "12:00 PM", "6:00PM"]}
+      ],
+      "Pisasu": [
+        { name: "PVR Cinemas", times: ["6:00 AM", "10:30 AM"]},
+        {name: "INOX Cinemas", times: ["11:00 AM", "2:00 PM", "6.30 PM"]}
+      ],
+      "Demonte Colony": [
+        { name: "PVR Cinemas", times: ["10:00 AM", "1:00 PM", "4:00 PM"] },
+        { name: "INOX Multiplex", times: ["11:30 AM", "3:00 PM"] }
+      ],
+      "Iruttu": [
+        { name: "Cinepolis", times: ["9:30 AM", "12:30 PM", "3:30 PM", "6:30 PM"] },
+        { name: "PVR Cinemas", times: ["11:00 AM", "2:00 PM", "5:00 PM"] }
+      ],
+      "Maya": [
+        { name: "INOX Multiplex", times: ["10:30 AM", "1:30 PM", "7:00 PM"] }
+      ],
+      "Bayama Irukku": [
+        { name: "PVR Cinemas", times: ["10:15 AM", "1:15 PM", "4:15 PM"] },
+        { name: "Cinepolis", times: ["11:45 AM", "3:15 PM"] }
+      ],
+      "The Lion King": [
+        { name: "INOX Multiplex", times: ["9:00 AM", "12:00 PM", "3:00 PM", "6:00 PM"] }
+      ],
+      "Secret of the Wings": [
+        { name: "Sindhu Muliplex", times: ["7:00 AM", "11:00 AM", "4:00 PM", "10:00 PM"]},
+        { name: "Cinepolis", times: ["8:00 AM", "1:30 PM", "11:00 PM"]}
+      ],
+      "Frozen": [
+        { name: "Maharaja Multiplex", times: ["2:00 AM", "12:00 PM", "6:00PM"]}
+      ],
+      "The Golden Compass": [
+        { name: "PVR Cinemas", times: ["6:00 AM", "10:30 AM"]},
+        {name: "INOX Cinemas", times: ["11:00 AM", "2:00 PM", "6.30 PM"]}
+      ],
+      "Hari Potter": [
+        { name: "PVR Cinemas", times: ["10:00 AM", "1:00 PM", "4:00 PM"] },
+        { name: "INOX Multiplex", times: ["11:30 AM", "3:00 PM"] }
+      ],
+      "Vaaranam Aayiram": [
+        { name: "Cinepolis", times: ["9:30 AM", "12:30 PM", "3:30 PM", "6:30 PM"] },
+        { name: "PVR Cinemas", times: ["11:00 AM", "2:00 PM", "5:00 PM"] }
+      ],
+      "Dragon": [
+        { name: "INOX Multiplex", times: ["10:30 AM", "1:30 PM", "7:00 PM"] }
+      ],
+      "Good Bad Ugly": [
+        { name: "PVR Cinemas", times: ["10:15 AM", "1:15 PM", "4:15 PM"] },
+        { name: "Cinepolis", times: ["11:45 AM", "3:15 PM"] }
+      ],
+      "Conjuring Kannappan": [
+        { name: "INOX Multiplex", times: ["9:00 AM", "12:00 PM", "3:00 PM", "6:00 PM"] }
+      ],
+      "Amaran": [
+        { name: "Sindhu Muliplex", times: ["7:00 AM", "11:00 AM", "4:00 PM", "10:00 PM"]},
+        { name: "Cinepolis", times: ["8:00 AM", "1:30 PM", "11:00 PM"]}
+      ],
+      "Ponniyin Selvan": [
+        { name: "Maharaja Multiplex", times: ["2:00 AM", "12:00 PM", "6:00PM"]}
+      ],
+      "Vikaram": [
+        { name: "PVR Cinemas", times: ["6:00 AM", "10:30 AM"]},
+        {name: "INOX Cinemas", times: ["11:00 AM", "2:00 PM", "6.30 PM"]}
+      ],
+    };
+
+    // Display theaters for the selected movie
+    function displayTheaters() {
+      document.getElementById('movieTitle').textContent = movieName;
+      
+      const theaters = theaterData[movieName] || [];
+      const theatersList = document.getElementById('theatersList');
+      
+      if (theaters.length === 0) {
+        theatersList.innerHTML = '<p>No theaters currently showing this movie.</p>';
+        return;
+      }
+      
+      theatersList.innerHTML = theaters.map(theater => `
+        <div class="theater">
+          <div class="theater-name">${theater.name}</div>
+          <div class="showtimes">
+            ${theater.times.map(time => `
+              <button class="time-btn" onclick="bookTicket('${theater.name}', '${time}')">
+                ${time}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+    
+    function bookTicket(theater, time) {
+      // Store booking details and redirect to booking page
+      localStorage.setItem('bookingDetails', JSON.stringify({
+        movie: movieName,
+        theater: theater,
+        time: time
+      }));
+      window.location.href = `/booking?movie=${encodeURIComponent(movieName)}&theater=${encodeURIComponent(theater)}&time=${encodeURIComponent(time)}`;
+    }
+    
+    // Initialize page
+    displayTheaters();
+  </script>
+</body>
+</html>

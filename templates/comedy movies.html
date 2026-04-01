@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOVIEBUZZ - Tamil Movies</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        header {
+            background-color: #00adb5;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            text-align: center;
+            margin: 20px 0;
+            color: #d92323;
+        }
+        
+        .movie-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            padding: 0 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .movie-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 250px;
+            transition: transform 0.3s;
+        }
+        
+        .movie-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .movie-poster {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            background-color: #eee;
+        }
+        
+        .movie-info {
+            padding: 15px;
+        }
+        
+        .movie-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #222;
+        }
+        
+        .movie-price {
+            color: #d92323;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        
+        .book-btn {
+    display: block;
+    text-align: center;
+    width: 100%;
+    padding: 10px;
+    background-color: #00adb5;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+    .book-btn:hover {
+            background-color: #00adb5;
+        }
+        
+        hr {
+            margin: 40px auto;
+            width: 80%;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>MOVIEBUZZ</h1>
+        <h2>Comedy Movies</h2>
+    </header>
+    
+    <div class="movie-container">
+        <!-- First 10 movies -->
+        <div class="movie-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6TygKYDqHI8TQOSW92uwwxuK22nLz4Pt6iQ&s" alt="Oh My Kadavule" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Oh My Kadavule</div>
+                <div class="movie-price">Price: ₹250</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpuGp0O_KhmWJZKRLqNdy31uCsQrmqSo5XcA&s" alt="Love Today" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Love Today</div>
+                <div class="movie-price">Price: ₹280</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwDZ7KqjqylzqyzZuO2Z5bG8bm_Zr-hT-tOg&s" alt="Nanban" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Nanban</div>
+                <div class="movie-price">Price: ₹220</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSCDZP_PfDh8zw7arzqP_7j25CFNub1h-vzA&s" alt="Anbe Sivam" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Anbe Sivam</div>
+                <div class="movie-price">Price: ₹240</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJMz8DwFcJyj2uTuJo3h1S1K7Dgd9kE9l-bA&s" alt="Good Night" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Good Night</div>
+                <div class="movie-price">Price: ₹260</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXK2_kBNYfImiyP-u2vwl52KqC0hod1Tf_LA&s" alt="Comali" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Comali</div>
+                <div class="movie-price">Price: ₹300</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTCdKt6QU88DYhxPBOh0JobbTpb0HaXnJvnQ&s" alt="Lucky Man" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Lucky Man</div>
+                <div class="movie-price">Price: ₹270</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://assets-in.bmscdn.com/iedb/movies/images/mobile/thumbnail/xlarge/gurkha-et00084257-18-09-2018-03-55-10.jpg" alt="JGurkha" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Gurkha</div>
+                <div class="movie-price">Price: ₹230</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://img.airtel.tv/unsafe/fit-in/500x0/filters:format(webp)/https://xstreamcp-assets-msp.streamready.in/assets/SUNNXT/MOVIE/661fb68a2219bd445f94c2c6/images/SQUARE/1000x1000_Kalakalappu2_72184_62739a74-9af5-449f-b943-ca8c50e1c098.jpg?o=production" alt="Kalakalappu 2" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Kalakalappu 2</div>
+                <div class="movie-price">Price: ₹250</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="movie-card">
+            <img src="https://akamaividz2.zee5.com/image/upload/w_336,h_504,c_scale,f_webp,q_auto:eco/resources/0-0-1z5521675/portrait/1920x770e1bf41e69a5445db8b09701a0100fa2e3e5fe3614fbc4628826fdf98b9d303d6.jpg" alt="Local Sarakku" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Local Sarakku</div>
+                <div class="movie-price">Price: ₹290</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+    </div>
+    <hr>
+    <div class="movie-container">
+        <!-- Additional 4 movies -->
+        <div class="movie-card">
+            <img src="https://akamaividz2.zee5.com/image/upload/w_336,h_504,c_scale,f_webp,q_auto:eco/resources/0-0-144713/portrait/1920x7706c606a55177c45418a380d1242f90aec.jpg" alt="Naan Sirithal" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Naan Sirithal</div>
+                <div class="movie-price">Price: ₹200</div>
+                <a href="/theaters?movie=Vaaranam Aayiram" class="book-btn">Book Now</a>
+
+            </div>
+        </div>
+        <div class="movie-card">
+            <img src="https://akamaividz2.zee5.com/image/upload/w_336,h_504,c_scale,f_webp,q_auto:eco/resources/0-0-1z5517308/portrait/1920x7703cc47ad18750458b8b92246b0bad8b3cf14e2f97c864407ba6e0fa4c457481b4b2e11d5302b843e99fbb888e8b92f07d.jpg" alt="Saba Nayagan" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Ayirathil Oruvan</div>
+                <div class="movie-price">Price: ₹240</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        <div class="movie-card">
+            <img src="https://akamaividz2.zee5.com/image/upload/w_336,h_504,c_scale,f_webp,q_auto:eco/resources/0-0-270028/portrait/1920x7701602076045.jpg" alt="Taana" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Taana</div>
+                <div class="movie-price">Price: ₹260</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        <div class="movie-card">
+            <img src="https://qqcdnpictest.mxplay.com/pic/1d0d989e1ad3e52b78718d40f302eaf4/en/2x3/312x468/test_pic1704271592533.webp" alt="Rob-B-Hood" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">Rob-B-Hood</div>
+                <div class="movie-price">Price: ₹220</div>
+                <a href="/theaters" class="book-btn">Book Now</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

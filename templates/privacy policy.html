@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Center | MovieBuzz</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FFD700;
+            --secondary: #6A5ACD;
+            --dark-bg: #0F0F1A;
+            --card-bg: #1A1A2E;
+            --text: #E6F1FF;
+            --highlight: #00E5FF;
+            --error: #FF4D4D;
+            --success: #2ECC71;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text);
+            line-height: 1.8;
+            margin: 0;
+            padding: 0;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(106, 90, 205, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 215, 0, 0.1) 0%, transparent 20%);
+        }
+        .header {
+            background: linear-gradient(135deg, #1A1A2E 0%, #16213E 100%);
+            padding: 3rem 0;
+            text-align: center;
+            border-bottom: 3px solid var(--primary);
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.5);
+        }
+        h1 {
+            color: var(--primary);
+            margin: 0;
+            font-size: 3rem;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 10px rgba(255, 215, 0, 0.3);
+        }
+        .subtitle {
+            color: var(--text);
+            opacity: 0.8;
+            font-weight: 300;
+            font-size: 1.2rem;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 20px;
+            animation: fadeIn 0.6s ease-out;
+        }
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        h2 {
+            color: var(--primary);
+            margin-top: 2.5rem;
+            position: relative;
+            padding-left: 2rem;
+            font-size: 1.8rem;
+        }
+        h2:before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 80%;
+            width: 6px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            border-radius: 5px;
+        }
+        .highlight {
+            color: var(--highlight);
+            font-weight: 600;
+            background: rgba(0, 229, 255, 0.1);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+        }
+        .policy-item {
+            margin-bottom: 2rem;
+            padding-left: 1.5rem;
+            border-left: 2px solid rgba(106, 90, 205, 0.5);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        .policy-item:hover {
+            border-left-color: var(--primary);
+            transform: translateX(5px);
+        }
+        .policy-item:after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(255, 215, 0, 0.3), transparent);
+        }
+        .footer {
+            text-align: center;
+            padding: 3rem 0;
+            background: linear-gradient(180deg, transparent, #0F0F1A 70%);
+            margin-top: 3rem;
+        }
+        .contact-btn {
+            display: inline-block;
+            background: var(--primary);
+            color: #000;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+        .contact-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.5);
+        }
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary);
+            color: #000;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.8rem;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 99;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+        }
+        .back-to-top.visible {
+            opacity: 1;
+        }
+        .back-to-top:hover {
+            transform: scale(1.1);
+        }
+        .consent-manager {
+            position: fixed;
+            bottom: -100%;
+            left: 0;
+            right: 0;
+            background: var(--card-bg);
+            padding: 1.5rem;
+            box-shadow: 0 -5px 30px rgba(0, 0, 0, 0.5);
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            z-index: 100;
+            border-top: 2px solid var(--primary);
+        }
+        .consent-manager.active {
+            bottom: 0;
+        }
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #333;
+            transition: .4s;
+            border-radius: 30px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background-color: var(--success);
+        }
+        input:checked + .slider:before {
+            transform: translateX(30px);
+        }
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            .card {
+                padding: 1.8rem;
+            }
+            .consent-manager {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1><i class="fas fa-film"></i> MovieBuzz</h1>
+            <p class="subtitle">Your Privacy Matters to Us</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <p><strong>Last Updated:</strong> <span class="highlight">June 15, 2023</span></p>
+            <p>Welcome to MovieFlix Pro's Privacy Center. This document explains how we handle your data with <span class="highlight">transparency</span> and <span class="highlight">security</span>.</p>
+
+            <div class="policy-item">
+                <h2><i class="fas fa-database"></i> 1. Data Collection</h2>
+                <p>We collect only what's necessary:</p>
+                <ul>
+                    <li><span class="highlight">Identity Data:</span> Name, email, phone number</li>
+                    <li><span class="highlight">Transaction Data:</span> Payment methods (encrypted), booking history</li>
+                    <li><span class="highlight">Technical Data:</span> IP address, device type, cookies</li>
+                    <li><span class="highlight">Preferences:</span> Favorite genres, seating choices</li>
+                </ul>
+            </div>
+
+            <div class="policy-item">
+                <h2><i class="fas fa-lock"></i> 2. Data Protection</h2>
+                <p>We implement <span class="highlight">military-grade encryption</span>:</p>
+                <ul>
+                    <li>SSL/TLS for all data transfers</li>
+                    <li>PCI-DSS compliant payment processing</li>
+                    <li>Regular penetration testing</li>
+                    <li>Role-based access control</li>
+                </ul>
+            </div>
+
+            <div class="policy-item">
+                <h2><i class="fas fa-shield-alt"></i> 3. Your Rights (GDPR/CCPA)</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                    <div style="background: rgba(0,229,255,0.05); padding: 1rem; border-radius: 8px;">
+                        <h3 style="color: var(--highlight); margin-top: 0;"><i class="fas fa-search"></i> Right to Access</h3>
+                        <p>Request a copy of all data we hold about you.</p>
+                    </div>
+                    <div style="background: rgba(46,204,113,0.05); padding: 1rem; border-radius: 8px;">
+                        <h3 style="color: var(--success); margin-top: 0;"><i class="fas fa-edit"></i> Right to Rectify</h3>
+                        <p>Correct inaccurate personal information.</p>
+                    </div>
+                    <div style="background: rgba(255,77,77,0.05); padding: 1rem; border-radius: 8px;">
+                        <h3 style="color: var(--error); margin-top: 0;"><i class="fas fa-trash-alt"></i> Right to Erasure</h3>
+                        <p>Request deletion of your data under certain conditions.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="policy-item">
+                <h2><i class="fas fa-cookie-bite"></i> 4. Cookie Policy</h2>
+                <p>We use cookies for:</p>
+                <ul>
+                    <li>Session management</li>
+                    <li>Personalized recommendations</li>
+                    <li>Analytics (anonymous)</li>
+                </ul>
+                <p>Manage preferences below ↓</p>
+            </div>
+
+            <div class="policy-item">
+                <h2><i class="fas fa-globe"></i> 5. International Transfers</h2>
+                <p>Data may be processed globally using <span class="highlight">EU Standard Contractual Clauses</span> where required.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <h3>Questions About Your Privacy?</h3>
+        <a href="mailto:privacy@movieflixpro.com" class="contact-btn">
+            <i class="fas fa-envelope"></i> Contact Our DPO
+        </a>
+        <p style="margin-top: 2rem; opacity: 0.7;">
+            &copy; 2023 MovieFlix Pro | <a href="#" style="color: var(--primary);">Terms of Service</a> • <a href="#" style="color: var(--primary);">Cookie Policy</a>
+        </p>
+    </div>
+
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <div class="consent-manager" id="consentManager">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div>
+                <h3 style="margin: 0; color: var(--primary);"><i class="fas fa-cookie"></i> Cookie Consent</h3>
+                <p style="margin: 0.5rem 0 0; opacity: 0.8;">We use cookies to enhance your experience.</p>
+            </div>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="analyticsToggle" checked>
+                    <span class="slider"></span>
+                </label>
+                <span>Analytics</span>
+                <button onclick="acceptAll()" style="background: var(--primary); color: #000; border: none; padding: 0.5rem 1.5rem; border-radius: 50px; cursor: pointer; font-weight: 600;">Accept All</button>
+                <button onclick="savePreferences()" style="background: transparent; color: var(--text); border: 1px solid var(--primary); padding: 0.5rem 1.5rem; border-radius: 50px; cursor: pointer;">Save Preferences</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Back to top button
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            backToTop.classList.toggle('visible', window.scrollY > 300);
+        });
+        backToTop.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Consent Manager
+        const consentManager = document.getElementById('consentManager');
+        setTimeout(() => {
+            if (!localStorage.getItem('consentGiven')) {
+                consentManager.classList.add('active');
+            }
+        }, 3000);
+
+        function acceptAll() {
+            localStorage.setItem('consentGiven', 'true');
+            localStorage.setItem('analyticsConsent', 'true');
+            consentManager.classList.remove('active');
+            showToast('Preferences saved!', 'success');
+        }
+
+        function savePreferences() {
+            const analyticsConsent = document.getElementById('analyticsToggle').checked;
+            localStorage.setItem('consentGiven', 'true');
+            localStorage.setItem('analyticsConsent', analyticsConsent.toString());
+            consentManager.classList.remove('active');
+            showToast('Your preferences have been updated.', 'success');
+        }
+
+        function showToast(message, type) {
+            const toast = document.createElement('div');
+            toast.textContent = message;
+            toast.style.position = 'fixed';
+            toast.style.bottom = '20px';
+            toast.style.left = '50%';
+            toast.style.transform = 'translateX(-50%)';
+            toast.style.padding = '1rem 2rem';
+            toast.style.background = type === 'success' ? 'var(--success)' : 'var(--error)';
+            toast.style.color = '#000';
+            toast.style.borderRadius = '50px';
+            toast.style.zIndex = '1000';
+            toast.style.boxShadow = '0 5px 15px rgba(0,0,0,0.3)';
+            toast.style.animation = 'fadeIn 0.3s ease-out';
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.animation = 'fadeOut 0.3s ease-out';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Policy section hover effects
+        document.querySelectorAll('.policy-item').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                item.style.transform = 'translateX(5px)';
+            });
+            item.addEventListener('mouseleave', () => {
+                item.style.transform = 'translateX(0)';
+            });
+        });
+    </script>
+</body>
+</html>
